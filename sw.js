@@ -1,7 +1,7 @@
 /* 机甲猎人 · 英语出击  Service Worker（离线缓存）
    策略：预缓存全部本地素材；请求先走缓存，未命中再走网络并回填缓存；
    导航请求离线时回退到 index.html。外链（字体等）不拦截。 */
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.3.0';
 const CACHE = 'mecha-en-' + VERSION;
 const CORE = [
   './',
@@ -23,6 +23,10 @@ const CORE = [
   './assets/bg-stage7.jpg',
   './assets/bg-stage8.jpg',
   './assets/mecha.png',
+  './assets/mecha-blaze.png',
+  './assets/mecha-jade.png',
+  './assets/mecha-volt.png',
+  './assets/mecha-gold.png',
   './assets/kaiju-octo.png',
   './assets/kaiju-fish.png',
   './assets/kaiju-crab.png',

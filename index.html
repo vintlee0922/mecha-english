@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>机甲猎人 · 英语出击 v1.2.0</title>
+<title>机甲猎人 · 英语出击 v1.3.0</title>
 <meta name="description" content="机甲猎人·英语出击：7-10 岁孩子的机甲射击英语单词游戏。先做神经搭桥练习，再出击打海怪，答对单词充能复活，可选珠海中小学教材词汇。">
 <meta name="theme-color" content="#0B1B2E">
 <meta name="mobile-web-app-capable" content="yes">
@@ -726,6 +726,24 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
 .card .ulv{font-size:11px;font-weight:900;color:#FFD79A;margin-left:5px;letter-spacing:.3px}
 .card.maxed{border-color:#37C871;box-shadow:inset 0 0 18px rgba(55,200,113,.18)}
 .card.maxed .buy{background:linear-gradient(#3F8F63,#256B47)}
+
+/* ===== v1.3.0：机甲库（升级页顶部横向滑动，解锁 / 切换出击机甲） ===== */
+.garTitle{margin:2px 2px 6px;font-size:13px;font-weight:900;letter-spacing:1px;color:#FFD79A;display:flex;align-items:center;gap:8px}
+.garTitle span{font-size:10px;font-weight:700;color:#8FB6DC;letter-spacing:.3px}
+.garTitle::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,215,154,.45),rgba(255,215,154,0))}
+.garage{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;flex:0 0 auto;scroll-snap-type:x mandatory}
+.garage::-webkit-scrollbar{height:4px}
+.garage::-webkit-scrollbar-thumb{background:#2B5D94;border-radius:4px}
+.mcard{flex:0 0 116px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:linear-gradient(rgba(9,28,50,.94),rgba(6,18,34,.96));border:3px solid #2B5D94;border-radius:18px;padding:7px 6px 8px}
+.mcard img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));pointer-events:none}
+.mcard .mn{font-size:13px;font-weight:900;letter-spacing:.5px}
+.mcard .mb{font-size:10px;line-height:1.35;color:#8FB6DC;text-align:center;min-height:27px;display:grid;place-items:center}
+.mcard button{width:100%;height:30px;border-radius:10px;border:2px solid var(--ink);font-family:inherit;font-weight:900;font-size:12px;color:#fff;cursor:pointer;background:linear-gradient(#FFB050,#F5891F);box-shadow:0 3px 0 var(--ink), inset 0 2px 0 rgba(255,255,255,.3)}
+.mcard button:disabled{background:linear-gradient(#4A5B70,#2C3A4B);color:#8FA3B8;box-shadow:0 3px 0 #101C2A}
+.mcard button:active:not(:disabled){transform:scale(.88);transition-duration:.06s}
+.mcard.on{border-color:var(--orange);box-shadow:0 0 0 2px rgba(245,137,31,.35), inset 0 0 16px rgba(245,137,31,.16)}
+.mcard.locked img{filter:brightness(.3) grayscale(.6) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 </style>
 </head>
 <body>
@@ -759,7 +777,7 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
     <button class="hot" id="hotAttack" aria-label="出击"></button>
     <button class="hot" id="hotUpgrade" aria-label="升级"></button>
     <button class="hot" id="hotPack" aria-label="词包"></button>
-    <div id="ver">v1.2.0</div>
+    <div id="ver">v1.3.0</div>
     <div id="learnedTxt"></div>
     <button id="muteBtn" aria-label="声音开关">🔊</button>
     <button id="installBtn" class="hidden" aria-label="安装到桌面">⬇︎ 安装到桌面</button>
@@ -902,6 +920,8 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
         <h2>机甲升级</h2>
         <span class="tag">⚙️ <span id="coinUp">0</span></span>
       </div>
+      <div class="garTitle">🤖 机甲库 <span>齿轮解锁 · 切换出击机甲</span></div>
+      <div class="garage" id="garage"></div>
       <div class="list" id="upList"></div>
     </div>
   </section>
@@ -925,13 +945,14 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
   <div hidden aria-hidden="true">
     <img src="assets/kaiju-octo.png" alt=""><img src="assets/kaiju-fish.png" alt=""><img src="assets/kaiju-crab.png" alt="">
     <img src="assets/kaiju-dino.png" alt=""><img src="assets/kaiju-slime.png" alt=""><img src="assets/kaiju-jelly.png" alt="">
+    <img src="assets/mecha.png" alt=""><img src="assets/mecha-blaze.png" alt=""><img src="assets/mecha-jade.png" alt=""><img src="assets/mecha-volt.png" alt=""><img src="assets/mecha-gold.png" alt="">
   </div>
   <div class="toast" id="toast"></div>
 </div>
 
 <script>
 /* =========================================================
-   机甲猎人 · 英语出击  v1.2.0
+   机甲猎人 · 英语出击  v1.3.0
    结构：状态 → 渲染 → 各屏交互 → 战斗循环
    ========================================================= */
 
@@ -939,6 +960,10 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
 const IMG = {
   home:'assets/bg-home.jpg',
   mecha:'assets/mecha.png',
+  blaze:'assets/mecha-blaze.png',
+  jade:'assets/mecha-jade.png',
+  volt:'assets/mecha-volt.png',
+  gold:'assets/mecha-gold.png',
   octo:'assets/kaiju-octo.png',
   fish:'assets/kaiju-fish.png',
   crab:'assets/kaiju-crab.png',
@@ -1087,14 +1112,29 @@ const UPGRADES = [
   {id:'nano',  ico:'🔧', name:'纳米修复', desc:'击破一定数量自动修复 1 颗心（Lv1 每 5 只 … Lv3 每 3 只）', max:3, cost:[10,18,28]}
 ];
 
+/* ---------- 机甲库（v1.3.0）：齿轮解锁 / 切换出击机甲，每台带被动加成 ---------- */
+const MECHAS = [
+  {id:'blue',  name:'蓝鲸号', img:'assets/mecha.png',       price:0,  bonus:'均衡型 · 初始机甲',        b:{}},
+  {id:'blaze', name:'烈焰号', img:'assets/mecha-blaze.png', price:20, bonus:'火力 +1 级（射速更快）',   b:{power:1}},
+  {id:'jade',  name:'翡翠号', img:'assets/mecha-jade.png',  price:30, bonus:'移动速度 +25%',            b:{turbo:2}},
+  {id:'volt',  name:'紫电号', img:'assets/mecha-volt.png',  price:40, bonus:'每关开局护盾 +1',          b:{shield:1}},
+  {id:'gold',  name:'黄金号', img:'assets/mecha-gold.png',  price:60, bonus:'生命 +1 · 通关齿轮 +2',    b:{armor:1, gear:1}}
+];
+function curMecha(){ return MECHAS.find(m=>m.id===state.mecha) || MECHAS[0]; }
+function mBonus(k){ return curMecha().b[k] || 0; }
+function eff(id){ return (state.up[id]||0) + mBonus(id); }   // 装备等级 + 机甲被动
+
 /* ---------- 状态 ---------- */
 const SAVE_KEY = 'mechaEn_v0001';
-const defaultState = {sync:80, coins:0, pack:'pep3a', up:{power:0,armor:0,shield:0,gear:0,turbo:0,nano:0}, best:0, stage:1, words:{}, lastQuiz:[], tipSeen:false, mistakes:{}, assist:false};
+const defaultState = {sync:80, coins:0, pack:'pep3a', up:{power:0,armor:0,shield:0,gear:0,turbo:0,nano:0}, mecha:'blue', mechas:{blue:1}, best:0, stage:1, words:{}, lastQuiz:[], tipSeen:false, mistakes:{}, assist:false};
 let state = Object.assign({}, defaultState);
 try{
   const raw = localStorage.getItem(SAVE_KEY);
-  if(raw){ const p = JSON.parse(raw); state = Object.assign(state, p, {up:Object.assign({}, defaultState.up, p.up||{})}); }
+  if(raw){ const p = JSON.parse(raw); state = Object.assign(state, p, {up:Object.assign({}, defaultState.up, p.up||{}), mechas:Object.assign({blue:1}, p.mechas||{})}); }
 }catch(e){}
+if(!state.mechas || typeof state.mechas !== 'object') state.mechas = {blue:1};
+state.mechas.blue = 1;
+if(!MECHAS.some(m=>m.id===state.mecha) || !state.mechas[state.mecha]) state.mecha = 'blue';
 if(!PACKS[state.pack]) state.pack = 'pep3a';
 if(!state.words || typeof state.words !== 'object') state.words = {};
 if(!Array.isArray(state.lastQuiz)) state.lastQuiz = [];
@@ -1418,6 +1458,7 @@ function layoutHome(){
   }
 }
 function renderHome(){
+  const hmImg = $('#homeMechaImg'); if(hmImg && hmImg.getAttribute('src') !== curMecha().img) hmImg.src = curMecha().img;
   $('#syncTxt').textContent = state.sync+'%';
   $('#syncFill').style.width = state.sync+'%';
   const lt = document.getElementById('learnedTxt');
@@ -1516,8 +1557,8 @@ function finishPractice(){
   show('drift');
   setTimeout(()=>say(state.sync>=85?'Ready to launch':'Good job'), 300);
 }
-function powerLv(){ // 火力等级：同步率 + 火力核心（最高 8 级）
-  return Math.max(1, Math.min(8, Math.round(state.sync/22) + (state.up.power||0)));
+function powerLv(){ // 火力等级：同步率 + 火力核心 + 机甲被动（最高 9 级）
+  return Math.max(1, Math.min(9, Math.round(state.sync/22) + eff('power')));
 }
 
 /* ---------- 战斗 ---------- */
@@ -1607,9 +1648,9 @@ function startBattle(){
   stopBattle();
   BATTLE.running = true;
   BATTLE.kills = 0; BATTLE.goal = 10;
-  BATTLE.maxHearts = 3 + (state.up.armor||0);
+  BATTLE.maxHearts = 3 + eff('armor');
   BATTLE.hearts = BATTLE.maxHearts;
-  BATTLE.shieldLeft = state.up.shield||0;
+  BATTLE.shieldLeft = eff('shield');
   BATTLE.cd = 0; BATTLE.over = false; BATTLE.last = performance.now(); BATTLE.inv = 0;
   BATTLE.overEl = null;
   BATTLE.stun = 0; BATTLE.usedRevive = false; BATTLE.hintOn = false; BATTLE.targetAt = performance.now();
@@ -1638,7 +1679,7 @@ function startBattle(){
   M.x = 50; M.y = 72; M.tx = 50; M.ty = 72; M.lean = 0;
   BATTLE.shotSide = 0;
   $('#mecha').classList.remove('hurt','shoot');
-  $('#mechaImg').src = IMG.mecha;
+  $('#mechaImg').src = curMecha().img;
   applyMecha();
   // 本关词池（v1.1.0）：错词本 → 刚练过 → 已学过 → 本册其余（战场单词跟练习内容对得上）
   const allW = PACKS[state.pack].words;
@@ -2074,7 +2115,7 @@ function winBattle(){
   const stg = BATTLE.stage || stageInfo(state.stage || 1);
   stopBattle();
   sfx.win();
-  const gain = 4 + (state.up.power||0) + (state.up.gear||0)*2;
+  const gain = 4 + (state.up.power||0) + (state.up.gear||0)*2 + mBonus('gear')*2;
   state.coins += gain;
   state.best = Math.max(state.best, state.sync);
   const nextNo = (state.stage || 1) + 1;
@@ -2095,7 +2136,7 @@ function loseBattle(){
   const stg = BATTLE.stage || stageInfo(state.stage || 1);
   stopBattle();
   sfx.wrong();
-  const gain = Math.floor((4 + (state.up.power||0) + (state.up.gear||0)*2) / 2);
+  const gain = Math.floor((4 + (state.up.power||0) + (state.up.gear||0)*2 + mBonus('gear')*2) / 2);
   state.coins += gain;
   save();
   $('#resTitle').textContent = '第 '+stg.no+' 关 · 机甲过热';
@@ -2177,7 +2218,7 @@ function step(now){
 
   // 机甲：跟手平滑移动 + 移动时向行进方向倾斜
   if(!BATTLE.over){
-    const tb = state.up.turbo||0;
+    const tb = eff('turbo');
     const kk = Math.min(1, dt*(12 + tb*3));
     M.x += (M.tx - M.x)*kk;
     M.y += (M.ty - M.y)*kk;
@@ -2280,9 +2321,46 @@ function step(now){
   f.addEventListener('pointercancel', ()=>{ dragging = false; });
 })();
 
+/* ---------- 机甲库（升级页顶部） ---------- */
+function renderGarage(){
+  const box = $('#garage'); if(!box) return;
+  box.innerHTML='';
+  MECHAS.forEach(m=>{
+    const owned = !!state.mechas[m.id];
+    const on = state.mecha === m.id;
+    const card = document.createElement('div');
+    card.className = 'mcard'+(on?' on':'')+(owned?'':' locked');
+    card.dataset.mecha = m.id;
+    card.innerHTML = `<img src="${m.img}" alt=""><div class="mn">${m.name}</div><div class="mb">${m.bonus}</div>`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    if(on){ btn.textContent = '使用中'; btn.disabled = true; }
+    else if(owned){
+      btn.textContent = '出战';
+      btn.addEventListener('click', ()=>{
+        state.mecha = m.id; save(); sfx.tap();
+        renderGarage(); renderHome();
+        toast('已切换机甲：'+m.name);
+      });
+    }else{
+      btn.textContent = '⚙️ '+m.price;
+      btn.disabled = state.coins < m.price;
+      btn.addEventListener('click', ()=>{
+        if(state.coins < m.price) return;
+        state.coins -= m.price; state.mechas[m.id] = 1; state.mecha = m.id;
+        save(); sfx.right(); renderUpgrade(); renderHome();
+        toast('解锁新机甲：'+m.name+'（已出战）');
+      });
+    }
+    card.appendChild(btn);
+    box.appendChild(card);
+  });
+}
+
 /* ---------- 升级 ---------- */
 function renderUpgrade(){
   $('#coinUp').textContent = state.coins;
+  renderGarage();
   const box = $('#upList'); box.innerHTML='';
   UPGRADES.forEach(u=>{
     const lv = state.up[u.id]||0;
@@ -2399,7 +2477,7 @@ document.addEventListener('click', ev=>{
 $('#tipOk').addEventListener('click', ()=>{ sfx.tap(); $('#tipBox').classList.add('hidden'); BATTLE.tipOpen = false; state.tipSeen = true; save(); BATTLE.last = performance.now(); });
 
 /* ---------- 启动 ---------- */
-$('#mechaImg').src = IMG.mecha;
+$('#mechaImg').src = curMecha().img;
 // 空闲时预热后面几关的背景图，切关不白屏
 setTimeout(()=>{ Object.values(STAGE_BGS).forEach(u=>{ const img = new Image(); img.src = u; }); }, 1500);
 renderHome();
