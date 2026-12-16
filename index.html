@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>机甲猎人 · 英语出击 v1.5.1</title>
+<title>机甲猎人 · 英语出击 v1.6.0</title>
 <meta name="description" content="机甲猎人·英语出击：7-10 岁孩子的机甲射击英语单词游戏。先做神经搭桥练习，再出击打海怪，答对单词充能复活，可选珠海中小学教材词汇。">
 <meta name="theme-color" content="#0B1B2E">
 <meta name="mobile-web-app-capable" content="yes">
@@ -855,6 +855,64 @@ button.qpop{animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
 .topbar .back{border-radius:50%; border-color:#0E3A76; background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.8) 0 9%, transparent 42%), linear-gradient(#9ADFFF 0%, #4AAEFF 52%, #227CE6 100%); box-shadow:0 4px 0 #123E7C, inset 0 3px 0 rgba(255,255,255,.5)}
 .mArrow{border-color:#6B1230; background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.9) 0 9%, rgba(255,255,255,.28) 24%, transparent 48%), linear-gradient(#FF9DB8 0%, #FF5C84 52%, #E22B5E 100%); box-shadow:0 4px 0 #7A1A3A, 0 8px 12px rgba(0,0,0,.3), inset 0 3px 0 rgba(255,255,255,.5); color:#fff; text-shadow:0 2px 0 rgba(90,10,35,.45)}
 .mcard.on{border-color:#FF8BB0; box-shadow:0 0 0 2px rgba(255,120,160,.4), inset 0 0 16px rgba(255,120,160,.18)}
+/* ===== v1.6.0：教材-机甲分阶（T1~T7）/ 进阶弹窗 / 机甲库改版 ===== */
+#tierBadge{position:absolute; left:50%; top:94px; transform:translateX(-50%); z-index:6; display:flex; align-items:center; gap:3px; padding:3px 11px; border-radius:999px;
+  font-size:11px; font-weight:900; letter-spacing:.3px; color:#FFE2A8; background:rgba(8,25,44,.86); border:2px solid #C98A2E; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.4); pointer-events:none}
+#advBanner{position:absolute; left:50%; top:128px; transform:translateX(-50%); z-index:7; display:none; align-items:center; gap:6px; white-space:nowrap;
+  padding:7px 16px; border-radius:999px; border:3px solid #7A4A08; color:#4A2600; font-size:13px; font-weight:900; letter-spacing:.5px; cursor:pointer; font-family:inherit;
+  background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.85) 0 9%,transparent 46%),linear-gradient(#FFF0A0,#FFC83E 52%,#F29A12);
+  box-shadow:0 4px 0 #8A520A,0 0 18px rgba(255,200,70,.55),inset 0 3px 0 rgba(255,255,255,.55); animation:advPulse 1.1s ease-in-out infinite alternate}
+#advBanner.on{display:flex}
+@keyframes advPulse{from{scale:1}to{scale:1.07}}
+.advMask{position:absolute; inset:0; z-index:80; display:none; place-items:center; background:rgba(4,12,24,.74); backdrop-filter:blur(3px); padding:16px}
+.advMask.on{display:grid}
+.advCard{position:relative; width:100%; max-width:372px; border-radius:26px; border:4px solid #FF8BB0; text-align:center; padding:30px 14px 16px;
+  background:linear-gradient(rgba(16,40,74,.98),rgba(7,22,42,.99)); box-shadow:0 16px 44px rgba(0,0,0,.65),inset 0 0 34px rgba(255,130,170,.14); animation:advIn .32s cubic-bezier(.2,1.5,.4,1)}
+@keyframes advIn{from{transform:scale(.7); opacity:0}to{transform:scale(1); opacity:1}}
+.advCard .ribbon{position:absolute; left:50%; top:-22px; transform:translateX(-50%); white-space:nowrap; padding:6px 24px; border-radius:999px; border:4px solid #6B3B08;
+  font-size:20px; font-weight:900; color:#4A2600; background:linear-gradient(#FFD98F,#FFA63C); box-shadow:0 5px 0 #7A4410,inset 0 3px 0 rgba(255,255,255,.6)}
+.advCard .sub{font-size:12.5px; color:#B9D6F5; font-weight:800; margin-top:2px; line-height:1.5}
+.advLine{display:flex; align-items:center; justify-content:center; gap:8px; margin:12px 0 10px}
+.advLine .pill{padding:6px 11px; border-radius:16px; border:3px solid #2B5D94; background:rgba(255,255,255,.06); font-weight:900; font-size:13.5px; line-height:1.25}
+.advLine .pill small{display:block; font-size:9.5px; font-weight:800; color:#9FD2FF; margin-top:2px}
+.advLine .pill.next{border-color:#FFB050; background:linear-gradient(rgba(255,176,80,.24),rgba(245,137,31,.16)); color:#FFE2A8}
+.advLine .pill.next small{color:#FFD79A}
+.advLine .arr{font-size:20px; color:#FFD79A}
+.advRewards{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:4px 0 2px}
+.advRewards .rw{display:flex; align-items:center; gap:6px; text-align:left; background:rgba(255,255,255,.06); border:2px solid #2B5D94; border-radius:12px; padding:6px 8px; font-size:11.5px; font-weight:800; line-height:1.35}
+.advRewards .rw .ic{font-size:18px; flex:0 0 auto}
+.advRewards .rw b{color:#FFD79A}
+.advRewards .rw.full{grid-column:1 / span 2; border-color:#FFB050; background:linear-gradient(rgba(255,176,80,.16),rgba(245,137,31,.08))}
+.advBtns{display:flex; gap:8px; margin-top:14px}
+.advBtns .btn{flex:1; height:46px; font-size:15.5px; padding:0}
+.advBtns .btn.pink{flex:1.2; border-color:#6B1230; background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.8) 0 9%,rgba(255,255,255,.2) 30%,transparent 55%),linear-gradient(#FFB3C8 0%,#FF6489 52%,#E22B5E 100%); box-shadow:0 5px 0 #7A1A3A,0 8px 14px rgba(0,0,0,.3),inset 0 4px 0 rgba(255,255,255,.55)}
+/* 机甲库：按阶段分组（覆盖旧横向滑动） */
+.garage.gGrid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; overflow:visible; padding:2px 2px 10px; scroll-snap-type:none}
+.gGrid .mcard{flex:none; padding:7px 4px 8px; border-radius:18px; min-width:0; position:relative}
+.gGrid .mcard img{width:68px; height:68px}
+.gGrid .mcard .mn{font-size:12.5px}
+.gGrid .mcard .mb{font-size:9.5px; min-height:26px}
+.mcard .mtag{position:absolute; left:5px; top:5px; font-size:9px; font-weight:900; padding:1px 5px; border-radius:6px; background:#FFD79A; color:#5A3A00}
+.mcard .mtag.off{background:#8A9CB2; color:#E8F1FF}
+.mcard.cur{border-color:#FF8BB0; box-shadow:0 0 0 2px rgba(255,120,160,.4), inset 0 0 16px rgba(255,120,160,.18)}
+.tierRow{display:flex; gap:6px; overflow-x:auto; padding:2px 2px 8px; flex:0 0 auto}
+.tierRow::-webkit-scrollbar{height:0}
+.tierChip{flex:0 0 auto; padding:5px 11px; border-radius:999px; border:2px solid #2B5D94; background:rgba(255,255,255,.05); font-size:11.5px; font-weight:900; color:#9FD2FF; font-family:inherit; cursor:pointer}
+.tierChip.on{border-color:#B86912; background:linear-gradient(#FFD98F,#FFA63C); color:#4A2600; box-shadow:0 2px 0 #7A4410}
+.tierChip.lock{opacity:.55}
+.tierHead{margin:6px 2px 6px; font-size:13px; font-weight:900; letter-spacing:.5px; color:#FFD79A; display:flex; align-items:center; gap:7px}
+.tierHead small{font-size:10px; font-weight:700; color:#8FB6DC; letter-spacing:.2px}
+.tierHead::after{content:""; flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg,rgba(255,215,154,.45),rgba(255,215,154,0))}
+.mcard.lockedT img{filter:brightness(.32) grayscale(.65)}
+.mcard.lockedT .mn,.mcard.lockedT .mb{opacity:.55}
+.garNote{font-size:10.5px; color:#8FB6DC; margin:0 2px 10px; line-height:1.5; flex:0 0 auto}
+/* 教材卡片：锁定态 + 阶段标签 */
+.packCard.lockedPack{cursor:not-allowed; opacity:.62}
+.packCard.lockedPack .ico{filter:grayscale(.7)}
+.packCard .tierTag{display:inline-block; margin-right:5px; font-size:9.5px; font-weight:900; padding:1px 6px; border-radius:6px; background:#FFD79A; color:#5A3A00; vertical-align:1px}
+.tierDiv{margin:8px 2px 2px; font-size:12px; font-weight:900; color:#FFD79A; display:flex; align-items:center; gap:6px}
+.tierDiv small{font-size:9.5px; color:#8FB6DC; font-weight:700}
+.tierDiv::after{content:""; flex:1; height:2px; border-radius:2px; background:linear-gradient(90deg,rgba(255,215,154,.45),rgba(255,215,154,0))}
 </style>
 </head>
 <body>
@@ -892,8 +950,10 @@ button.qpop{animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
     <button class="hot" id="hotAttack" aria-label="出击"><span class="hi">🚀</span><span class="hl">出击</span></button>
     <button class="hot" id="hotUpgrade" aria-label="升级"><span class="hi">⬆️</span><span class="hl">升级</span></button>
     <button class="hot" id="hotPack" aria-label="词包"><span class="hi">🎒</span><span class="hl">词包</span></button>
-    <div id="ver">v1.5.1</div>
+    <div id="ver">v1.6.0</div>
     <div id="learnedTxt"></div>
+    <div id="tierBadge">🎖 T1 新兵 · 三年级上册</div>
+    <button id="advBanner" type="button">🎓 可以进阶啦！点我查看奖励</button>
     <button id="muteBtn" aria-label="声音开关">🔊</button>
     <button id="installBtn" class="hidden" aria-label="安装到桌面">⬇︎ 安装到桌面</button>
   </section>
@@ -1035,8 +1095,11 @@ button.qpop{animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
         <h2>机甲升级</h2>
         <span class="tag">⚙️ <span id="coinUp">0</span></span>
       </div>
-      <div class="garTitle">🤖 机甲库 <span>齿轮解锁 · 切换出击机甲</span></div>
-      <div class="garage" id="garage"></div>
+      <div class="garTitle">🤖 机甲库 <span id="garHint">按阶段解锁 · 年级越高机甲越高级</span></div>
+      <div class="tierRow" id="tierRow"></div>
+      <div class="tierHead" id="tierHead"></div>
+      <div class="garage gGrid" id="garage"></div>
+      <div class="garNote" id="garNote"></div>
       <div class="list" id="upList"></div>
     </div>
   </section>
@@ -1062,13 +1125,18 @@ button.qpop{animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
     <img src="assets/kaiju-octo.png" alt=""><img src="assets/kaiju-fish.png" alt=""><img src="assets/kaiju-crab.png" alt="">
     <img src="assets/kaiju-dino.png" alt=""><img src="assets/kaiju-slime.png" alt=""><img src="assets/kaiju-jelly.png" alt="">
     <img src="assets/mecha.png" alt=""><img src="assets/mecha-blaze.png" alt=""><img src="assets/mecha-jade.png" alt=""><img src="assets/mecha-volt.png" alt=""><img src="assets/mecha-gold.png" alt="">
+    <img src="assets/mecha-sprout.png" alt=""><img src="assets/mecha-amber.png" alt=""><img src="assets/mecha-ice.png" alt=""><img src="assets/mecha-thunder.png" alt="">
+    <img src="assets/mecha-gale.png" alt=""><img src="assets/mecha-magma.png" alt=""><img src="assets/mecha-aurora.png" alt=""><img src="assets/mecha-nightingale.png" alt="">
+    <img src="assets/mecha-sky.png" alt=""><img src="assets/mecha-orbit.png" alt=""><img src="assets/mecha-abyss.png" alt=""><img src="assets/mecha-phantom.png" alt="">
+    <img src="assets/mecha-apocalypse.png" alt=""><img src="assets/mecha-galaxy.png" alt=""><img src="assets/mecha-dragon.png" alt=""><img src="assets/mecha-cosmos.png" alt="">
   </div>
+  <div class="advMask" id="advMask"><div class="advCard" id="advCard"></div></div>
   <div class="toast" id="toast"></div>
 </div>
 
 <script>
 /* =========================================================
-   机甲猎人 · 英语出击  v1.5.1
+   机甲猎人 · 英语出击  v1.6.0
    结构：状态 → 渲染 → 各屏交互 → 战斗循环
    ========================================================= */
 
@@ -1332,13 +1400,52 @@ const UPGRADES = [
   {id:'nano',  ico:'🔧', name:'纳米修复', desc:'击破一定数量自动修复 1 颗心（Lv1 每 5 只 … Lv3 每 3 只）', max:3, cost:[10,18,28]}
 ];
 
-/* ---------- 机甲库（v1.3.0）：齿轮解锁 / 切换出击机甲，每台带被动加成 ---------- */
+/* ---------- 阶段（v1.6.0）：教材从低到高 ↔ 机甲等级由低到高，共 7 阶 21 台机甲 ---------- */
+const TIERS = [
+  {t:1, name:'新兵', grade:'三年级', title:'新兵',         books:['pep3a','pep3b'], reward:0,  desc:'三年级上册 · 三年级下册'},
+  {t:2, name:'见习', grade:'四年级', title:'见习驾驶员',   books:['pep4a','pep4b'], reward:20, desc:'四年级上册 · 四年级下册'},
+  {t:3, name:'精锐', grade:'五年级', title:'精锐驾驶员',   books:['pep5a','pep5b'], reward:25, desc:'五年级上册 · 五年级下册'},
+  {t:4, name:'王牌', grade:'六年级', title:'王牌驾驶员',   books:['pep6a','pep6b'], reward:30, desc:'六年级上册 · 六年级下册'},
+  {t:5, name:'精英', grade:'七年级', title:'初中精英',     books:['j7a','j7b'],     reward:35, desc:'七年级上册 · 七年级下册'},
+  {t:6, name:'王牌+',grade:'八年级', title:'初中王牌',     books:['j8a','j8b'],     reward:40, desc:'八年级上册 · 八年级下册'},
+  {t:7, name:'终极', grade:'九年级', title:'学霸终极驾驶员', books:['j9a'],          reward:50, desc:'九年级全一册'}
+];
+const PACK_TIER = {pep3a:1, pep3b:1, pep4a:2, pep4b:2, pep5a:3, pep5b:3, pep6a:4, pep6b:4, j7a:5, j7b:5, j8a:6, j8b:6, j9a:7, animals:0, colors:0, food:0};
+const PACK_ORDER = ['pep3a','pep3b','pep4a','pep4b','pep5a','pep5b','pep6a','pep6b','j7a','j7b','j8a','j8b','j9a','animals','colors','food'];
+function tierInfo(t){ return TIERS.find(x=>x.t===t) || TIERS[0]; }
+function packTier(key){ return PACK_TIER[key] || 0; }       // 0 = 趣味词包，始终可选
+function tierOfMecha(id){ const m = MECHAS.find(x=>x.id===id); return m ? m.tier : 1; }
+
+/* ---------- 机甲库（v1.6.0）：7 阶 × 3 台 = 21 台，高阶需达到对应阶段才可解锁 ---------- */
 const MECHAS = [
-  {id:'blue',  name:'蓝鲸号', img:'assets/mecha.png',       price:0,  bonus:'均衡型 · 光子炮',        b:{}, w:{name:'光子炮', cls:'orb', cd:0.55, speed:0.28}},
-  {id:'blaze', name:'烈焰号', img:'assets/mecha-blaze.png', price:20, bonus:'火力+1 · 火焰炮弹',      b:{power:1}, w:{name:'火焰炮弹', cls:'shell', cd:0.62, speed:0.36}},
-  {id:'jade',  name:'翡翠号', img:'assets/mecha-jade.png',  price:30, bonus:'移速+25% · 疾风激光',    b:{turbo:2}, w:{name:'疾风激光', cls:'laser', cd:0.46, speed:0.13}},
-  {id:'volt',  name:'紫电号', img:'assets/mecha-volt.png',  price:40, bonus:'护盾+1 · 量子炮',        b:{shield:1}, w:{name:'量子炮', cls:'quantum', cd:0.74, speed:0.42}},
-  {id:'gold',  name:'黄金号', img:'assets/mecha-gold.png',  price:60, bonus:'生命+1 · 齿轮+2 · 黄金重炮', b:{armor:1, gear:1}, w:{name:'黄金重炮', cls:'gold', cd:0.80, speed:0.40}}
+  /* T1 新兵 · 三年级 */
+  {id:'blue',   name:'蓝鲸号', img:'assets/mecha.png',            tier:1, price:0,   bonus:'均衡型 · 光子炮',               b:{},                  w:{name:'光子炮', cls:'orb', cd:0.55, speed:0.28}},
+  {id:'blaze',  name:'烈焰号', img:'assets/mecha-blaze.png',      tier:1, price:20,  bonus:'火力+1 · 火焰炮弹',             b:{power:1},           w:{name:'火焰炮弹', cls:'shell', cd:0.62, speed:0.36}},
+  {id:'sprout', name:'小芽号', img:'assets/mecha-sprout.png',     tier:1, price:15,  bonus:'齿轮+1 · 泡泡炮',              b:{gear:1},            w:{name:'泡泡炮', cls:'orb', cd:0.52, speed:0.30, tint:'hue-rotate(95deg) saturate(1.25) brightness(1.18)', size:1.15}},
+  /* T2 见习 · 四年级 */
+  {id:'jade',   name:'翡翠号', img:'assets/mecha-jade.png',       tier:2, price:30,  bonus:'移速+25% · 疾风激光',           b:{turbo:2},           w:{name:'疾风激光', cls:'laser', cd:0.46, speed:0.13}},
+  {id:'volt',   name:'紫电号', img:'assets/mecha-volt.png',       tier:2, price:40,  bonus:'护盾+1 · 量子炮',               b:{shield:1},          w:{name:'量子炮', cls:'quantum', cd:0.74, speed:0.42}},
+  {id:'amber',  name:'琥珀号', img:'assets/mecha-amber.png',      tier:2, price:35,  bonus:'纳米修复+1 · 散射豆豆',         b:{nano:1},            w:{name:'散射豆豆', cls:'shell', cd:0.50, speed:0.30, tint:'hue-rotate(-18deg) saturate(1.15) brightness(1.1)', size:0.82}},
+  /* T3 精锐 · 五年级 */
+  {id:'gold',   name:'黄金号', img:'assets/mecha-gold.png',       tier:3, price:60,  bonus:'生命+1 齿轮+2 · 黄金重炮',      b:{armor:1, gear:1},   w:{name:'黄金重炮', cls:'gold', cd:0.80, speed:0.40}},
+  {id:'ice',    name:'冰晶号', img:'assets/mecha-ice.png',        tier:3, price:50,  bonus:'护盾+1 移速+10% · 冰霜射线',    b:{shield:1, turbo:1}, w:{name:'冰霜射线', cls:'laser', cd:0.54, speed:0.17, tint:'hue-rotate(150deg) saturate(1.3) brightness(1.1)'}},
+  {id:'thunder',name:'雷鸣号', img:'assets/mecha-thunder.png',    tier:3, price:55,  bonus:'火力+2 · 连锁闪电',             b:{power:2},           w:{name:'连锁闪电', cls:'quantum', cd:0.58, speed:0.20, tint:'hue-rotate(60deg) saturate(1.4) brightness(1.25)', size:0.9}},
+  /* T4 王牌 · 六年级 */
+  {id:'gale',   name:'疾风号', img:'assets/mecha-gale.png',       tier:4, price:70,  bonus:'移速+40% · 疾风连射',           b:{turbo:3},           w:{name:'疾风连射', cls:'orb', cd:0.36, speed:0.18, tint:'hue-rotate(130deg) saturate(1.3)', size:0.82}},
+  {id:'magma',  name:'熔岩号', img:'assets/mecha-magma.png',      tier:4, price:75,  bonus:'火力+1 生命+1 · 熔岩重炮',      b:{power:1, armor:1},  w:{name:'熔岩重炮', cls:'gold', cd:0.72, speed:0.34, tint:'hue-rotate(-35deg) saturate(1.6) brightness(.95)', size:1.22}},
+  {id:'aurora', name:'极光号', img:'assets/mecha-aurora.png',     tier:4, price:80,  bonus:'齿轮+4 · 极光射线',             b:{gear:2},            w:{name:'极光射线', cls:'laser', cd:0.42, speed:0.11, tint:'hue-rotate(-75deg) saturate(1.45) brightness(1.12)', size:1.1}},
+  /* T5 精英 · 七年级 */
+  {id:'nightingale',name:'夜莺号', img:'assets/mecha-nightingale.png', tier:5, price:95,  bonus:'移速+25% 护盾+1 · 音波炮',  b:{turbo:2, shield:1}, w:{name:'音波炮', cls:'orb', cd:0.42, speed:0.25, tint:'hue-rotate(-70deg) saturate(1.4)', size:1.12}},
+  {id:'sky',    name:'苍穹号', img:'assets/mecha-sky.png',        tier:5, price:100, bonus:'生命+2 · 苍穹量子炮',           b:{armor:2},           w:{name:'苍穹量子炮', cls:'quantum', cd:0.68, speed:0.40, tint:'hue-rotate(165deg) saturate(1.35)', size:1.18}},
+  {id:'orbit',  name:'星轨号', img:'assets/mecha-orbit.png',      tier:5, price:105, bonus:'齿轮+4 火力+1 · 星轨炮',        b:{gear:2, power:1},   w:{name:'星轨炮', cls:'shell', cd:0.52, speed:0.28, tint:'hue-rotate(135deg) saturate(1.25)', size:0.95}},
+  /* T6 王牌+ · 八年级 */
+  {id:'abyss',  name:'深渊号', img:'assets/mecha-abyss.png',      tier:6, price:125, bonus:'生命+1 火力+2 · 深渊重炮',      b:{armor:1, power:2},  w:{name:'深渊重炮', cls:'gold', cd:0.78, speed:0.42, tint:'hue-rotate(220deg) saturate(1.25) brightness(.92)', size:1.15}},
+  {id:'phantom',name:'幻影号', img:'assets/mecha-phantom.png',    tier:6, price:130, bonus:'移速+50% · 幻影激光',           b:{turbo:4},           w:{name:'幻影激光', cls:'laser', cd:0.36, speed:0.10, tint:'hue-rotate(250deg) saturate(1.15) brightness(1.1)'}},
+  {id:'apocalypse',name:'天启号', img:'assets/mecha-apocalypse.png', tier:6, price:135, bonus:'生命+1 护盾+2 · 天启重炮',   b:{armor:1, shield:2}, w:{name:'天启重炮', cls:'gold', cd:0.70, speed:0.36, tint:'hue-rotate(-18deg) saturate(1.55)', size:1.25}},
+  /* T7 终极 · 九年级 */
+  {id:'galaxy', name:'银河号', img:'assets/mecha-galaxy.png',     tier:7, price:160, bonus:'火力+3 · 银河量子炮',           b:{power:3},           w:{name:'银河量子炮', cls:'quantum', cd:0.62, speed:0.36, tint:'hue-rotate(215deg) saturate(1.35)', size:1.2}},
+  {id:'dragon', name:'龙王号', img:'assets/mecha-dragon.png',     tier:7, price:170, bonus:'生命+2 火力+2 · 龙王炮',        b:{armor:2, power:2},  w:{name:'龙王炮', cls:'gold', cd:0.60, speed:0.34, tint:'hue-rotate(25deg) saturate(1.35)', size:1.3}},
+  {id:'cosmos', name:'宇宙号', img:'assets/mecha-cosmos.png',     tier:7, price:200, bonus:'全能王者 · 宇宙终极炮',        b:{armor:2, power:3, gear:3, turbo:1}, w:{name:'宇宙终极炮', cls:'quantum', cd:0.46, speed:0.48, tint:'hue-rotate(0deg) saturate(1.9) brightness(1.15)', size:1.25}}
 ];
 function curMecha(){ return MECHAS.find(m=>m.id===state.mecha) || MECHAS[0]; }
 function curWeapon(){ return curMecha().w || {name:'光子炮', cls:'orb', cd:0.55, speed:0.28}; }
@@ -1347,11 +1454,12 @@ function eff(id){ return (state.up[id]||0) + mBonus(id); }   // 装备等级 + �
 
 /* ---------- 状态 ---------- */
 const SAVE_KEY = 'mechaEn_v0001';
-const defaultState = {sync:80, coins:0, pack:'pep3a', up:{power:0,armor:0,shield:0,gear:0,turbo:0,nano:0}, mecha:'blue', mechas:{blue:1}, best:0, stage:1, words:{}, lastQuiz:[], tipSeen:false, mistakes:{}, assist:false};
+const defaultState = {sync:80, coins:0, pack:'pep3a', up:{power:0,armor:0,shield:0,gear:0,turbo:0,nano:0}, mecha:'blue', mechas:{blue:1}, best:0, stage:1, words:{}, lastQuiz:[], tipSeen:false, mistakes:{}, assist:false, tier:1, advDeclined:0, finalDone:false};
 let state = Object.assign({}, defaultState);
+let hadTier = false;
 try{
   const raw = localStorage.getItem(SAVE_KEY);
-  if(raw){ const p = JSON.parse(raw); state = Object.assign(state, p, {up:Object.assign({}, defaultState.up, p.up||{}), mechas:Object.assign({blue:1}, p.mechas||{})}); }
+  if(raw){ const p = JSON.parse(raw); hadTier = typeof p.tier === 'number'; state = Object.assign(state, p, {up:Object.assign({}, defaultState.up, p.up||{}), mechas:Object.assign({blue:1}, p.mechas||{})}); }
 }catch(e){}
 if(!state.mechas || typeof state.mechas !== 'object') state.mechas = {blue:1};
 state.mechas.blue = 1;
@@ -1360,6 +1468,22 @@ if(!PACKS[state.pack]) state.pack = 'pep3a';
 if(!state.words || typeof state.words !== 'object') state.words = {};
 if(!Array.isArray(state.lastQuiz)) state.lastQuiz = [];
 if(!state.mistakes || typeof state.mistakes !== 'object') state.mistakes = {};
+/* v1.6.0：阶段存档（tier 1~7）。老存档没有 tier 字段时，按已完成（全册认识）的阶段自动推算 */
+state.tier = Math.max(1, Math.min(7, state.tier|0 || 1));
+state.advDeclined = state.advDeclined|0;
+if(!hadTier){
+  let t = 1;
+  TIERS.forEach(tr=>{
+    const bk = tr.books.map(k=>PACKS[k]).filter(Boolean);
+    if(bk.length && tr.t < 7 && bk.every(p=>p.words.every(w=>(state.words[w.en]||0) >= 1))) t = Math.max(t, tr.t + 1);
+  });
+  state.tier = t;
+}
+/* 旧存档如果停在尚未解锁的高年级教材，自动切回当前阶段第一册 */
+if(packTier(state.pack) > state.tier){
+  const first = PACK_ORDER.find(k=>packTier(k) === state.tier);
+  state.pack = first || 'pep3a';
+}
 /* ---------- 音标（335 个词，美式音标；练习/战场/充能题里显示） ---------- */
 const PHON = {
   'afraid':'/əˈfreɪd/', 'angry':'/ˈæŋɡri/', 'apple':'/ˈæp(ə)l/', 'April':'/ˈeɪprəl/', 'arrive':'/əˈraɪv/', 'aunt':'/ænt/', 'autumn':'/ˈɔːtəm/', 'baby':'/ˈbeɪbi/',
@@ -1715,6 +1839,9 @@ function layoutHome(){
     tp.style.fontSize = Math.max(13, Math.min(24, 46*scale))+'px';
   }
   const hm = HOME_META.mecha, hmEl = $('#homeMecha');
+  // v1.6.0：阶段徽章 / 可进阶横幅放在标题牌正下方（按实际版面缩放定位，任何屏幕比例都不压住标题）
+  const tBadge = $('#tierBadge'); if(tBadge) tBadge.style.top = Math.round(oy + 224*scale)+'px';
+  const advBan = $('#advBanner'); if(advBan) advBan.style.top = Math.round(oy + 224*scale + 30)+'px';
   if(hm && hmEl){
     hmEl.style.left = (ox + hm.x*scale)+'px';
     hmEl.style.top  = (oy + hm.y*scale)+'px';
@@ -1739,12 +1866,102 @@ function layoutHome(){
     nm.style.fontSize = Math.max(12, 34*scale)+'px';
   }
 }
+/* ---------- v1.6.0：阶段进度 / 进阶提示 / 进阶奖励 ---------- */
+function tierStats(t){
+  let total=0, learned=0, master=0;
+  tierInfo(t).books.forEach(k=>{ const p = PACKS[k]; if(!p) return; const s = packStats(p); total += s.total; learned += s.learned; master += s.master; });
+  return {total, learned, master, done: total>0 && learned>=total, allMaster: total>0 && master>=total};
+}
+function canAdvance(){
+  const ts = tierStats(state.tier);
+  if(state.tier >= 7) return ts.done && !state.finalDone;
+  return ts.done;
+}
+function nextPackAfterAdvance(nt){
+  const list = tierInfo(nt).books;
+  for(const k of list){ const p = PACKS[k]; if(p && packStats(p).learned < p.words.length) return k; }
+  return list[0];
+}
+function closeAdvance(){ const m = $('#advMask'); if(m) m.classList.remove('on'); }
+function openAdvance(){
+  const m = $('#advMask'), card = $('#advCard'); if(!m || !card) return;
+  const t = state.tier, ti = tierInfo(t), ts = tierStats(t);
+  if(t >= 7){
+    card.innerHTML = `
+      <div class="ribbon">🏆 终极学霸！</div>
+      <div class="sub">九年级全一册 · 全部 ${ts.total} 个单词已学完<br>你已完成全部 13 册教材，恭喜通关！</div>
+      <div class="advLine">
+        <div class="pill next">T7 终极<small>学霸终极驾驶员</small></div>
+        <div class="arr">👑</div>
+        <div class="pill next">全部通关<small>毕业证书</small></div>
+      </div>
+      <div class="advRewards">
+        <div class="rw"><span class="ic">⚙️</span><div>终极奖励 <b>+50 齿轮</b></div></div>
+        <div class="rw"><span class="ic">👑</span><div>称号 <b>学霸终极驾驶员</b></div></div>
+        ${ts.allMaster ? '<div class="rw full"><span class="ic">🌟</span><div>全部单词达到「熟练」，额外 <b>+5 齿轮</b></div></div>' : '<div class="rw full"><span class="ic">⭐</span><div>把本册剩余单词刷到「熟练」还能再拿奖励哦</div></div>'}
+      </div>
+      <div class="advBtns"><button class="btn ghost" type="button" id="advNo">先不领</button><button class="btn pink" type="button" id="advYes">领取奖励 🏆</button></div>`;
+  }else{
+    const nt = t+1, nti = tierInfo(nt), nextMechas = MECHAS.filter(x=>x.tier===nt).map(x=>x.name).join(' / ');
+    const bonus = ts.allMaster ? 5 : 0;
+    card.innerHTML = `
+      <div class="ribbon">🎓 毕业啦！</div>
+      <div class="sub">「T${t} ${ti.name} · ${ti.grade}」${ti.books.length} 册教材全部学完<br>共 ${ts.total} 个单词已认识（熟练 ${ts.master} 个）</div>
+      <div class="advLine">
+        <div class="pill">T${t} ${ti.name}<small>${ti.grade} ✔</small></div>
+        <div class="arr">➜</div>
+        <div class="pill next">T${nt} ${nti.name}<small>${nti.grade} · 新机甲</small></div>
+      </div>
+      <div class="advRewards">
+        <div class="rw"><span class="ic">⚙️</span><div>齿轮奖励 <b>+${nti.reward}${bonus?' + '+bonus:''}</b></div></div>
+        <div class="rw"><span class="ic">🔓</span><div>解锁 <b>T${nt} 机甲</b><br>${nextMechas}</div></div>
+        <div class="rw"><span class="ic">🏅</span><div>称号升级<br><b>${nti.title}</b></div></div>
+        <div class="rw"><span class="ic">📘</span><div>开放教材<br><b>${nti.desc}</b></div></div>
+        <div class="rw full"><span class="ic">${ts.allMaster?'🌟':'⭐'}</span><div>${ts.allMaster ? '本阶段单词全部达到「熟练」，额外 <b>+5 齿轮</b>' : '本阶段还有 '+(ts.total-ts.master)+' 个词未到「熟练」，全部熟练再 <b>+5 齿轮</b>'}</div></div>
+      </div>
+      <div class="advBtns"><button class="btn ghost" type="button" id="advNo">先不进阶</button><button class="btn pink" type="button" id="advYes">确认进阶 🚀</button></div>`;
+  }
+  m.classList.add('on');
+  $('#advNo').addEventListener('click', ()=>{ sfx.tap(); state.advDeclined = state.tier; save(); closeAdvance(); });
+  $('#advYes').addEventListener('click', ()=>{ confirmAdvance(); });
+}
+function confirmAdvance(){
+  const t = state.tier, ts = tierStats(t);
+  if(t >= 7){
+    if(!canAdvance()){ closeAdvance(); return; }
+    state.coins += 50 + (ts.allMaster ? 5 : 0);
+    state.finalDone = true; state.advDeclined = 7;
+    save(); closeAdvance(); sfx.win(); renderHome();
+    toast('🏆 全部通关！齿轮 +'+(50 + (ts.allMaster?5:0)));
+    return;
+  }
+  if(!canAdvance()){ closeAdvance(); return; }
+  const nt = t+1, nti = tierInfo(nt), bonus = ts.allMaster ? 5 : 0, gain = nti.reward + bonus;
+  state.coins += gain;
+  state.tier = nt;
+  state.advDeclined = 0;
+  state.pack = nextPackAfterAdvance(nt);
+  if(!state.mechas.blue) state.mechas.blue = 1;
+  garTier = nt;                 // 进阶后机甲库自动展示新解锁的阶段
+  save(); closeAdvance(); sfx.win(); renderHome();
+  toast('🎉 进阶成功：T'+nt+' '+nti.name+' · 齿轮 +'+gain);
+}
+function maybeAdvancePrompt(){
+  if(canAdvance() && state.advDeclined !== state.tier) openAdvance();
+}
 function renderHome(){
   const cur = curMecha();
   const hmImg = $('#homeMechaImg'); if(hmImg && hmImg.getAttribute('src') !== cur.img) hmImg.src = cur.img;
   const nm = $('#mechName'); if(nm) nm.textContent = cur.name + ' · ' + (cur.w ? cur.w.name : '');
   $('#syncTxt').textContent = state.sync+'%';
   $('#syncFill').style.width = state.sync+'%';
+  const tb = $('#tierBadge');
+  if(tb){
+    const ti = tierInfo(state.tier);
+    tb.textContent = '🎖 T'+ti.t+' '+ti.name+' · '+PACKS[state.pack].name;
+  }
+  const ab = $('#advBanner');
+  if(ab) ab.classList.toggle('on', canAdvance());
   const lt = document.getElementById('learnedTxt');
   if(lt){
     const ws = PACKS[state.pack].words;
@@ -1839,6 +2056,7 @@ function finishPractice(){
   $('#driftWords').innerHTML = '本关战场单词：<b>'+quiz.list.map(q=>q.answer.en).join(' · ')+'</b>';
   show('drift');
   say(state.sync>=85?'Ready to launch':'Good job');
+  setTimeout(()=>{ if($('#s-drift').classList.contains('on')) maybeAdvancePrompt(); }, 500);   // v1.6.0：本阶段教材全部学完 → 弹出进阶提示
 }
 function powerLv(){ // 火力等级：同步率 + 火力核心 + 机甲被动（最高 9 级）
   return Math.max(1, Math.min(9, Math.round(state.sync/22) + eff('power')));
@@ -2151,6 +2369,8 @@ function fireAt(k){
   const my = (m.top + m.height*0.42 - st.top)/st.height*100;
   const b = document.createElement('div');
   b.className='bullet b-'+(wp.cls||'orb');
+  if(wp.tint) b.style.filter = wp.tint;            // v1.6.0：同一炮型不同配色
+  if(wp.size) b.style.scale = wp.size;
   b.style.left = mx+'%'; b.style.top = my+'%';
   if(wp.cls === 'laser' && k){                   // 激光：朝向怪兽拉出一条光束
     const dxp = (k.x - mx)/100*S.w, dyp = (k.y - my)/100*S.h;
@@ -2161,6 +2381,8 @@ function fireAt(k){
   // 炮口火光（颜色随武器）+ 后座
   const mz = document.createElement('div');
   mz.className='muzzle w-'+(wp.cls||'orb'); mz.style.left = mx+'%'; mz.style.top = my+'%';
+  if(wp.tint) mz.style.filter = wp.tint;
+  if(wp.size) mz.style.scale = wp.size;
   FIELD().appendChild(mz);
   setTimeout(()=>mz.remove(), 180);
   const me = $('#mecha');
@@ -2187,9 +2409,9 @@ function impact(bullet){
     BATTLE.kills++;
     $('#killRow').textContent = BATTLE.kills+'/'+BATTLE.goal;
     // v1.2.0 纳米修复：每击破 (6 - 等级) 只回 1 颗心
-    const nano = state.up.nano||0;
+    const nano = eff('nano');
     if(nano > 0){
-      const every = 6 - nano;
+      const every = Math.max(2, 6 - nano);
       if(BATTLE.kills % every === 0 && BATTLE.hearts < BATTLE.maxHearts){
         BATTLE.hearts++;
         renderHearts();
@@ -2616,32 +2838,58 @@ function step(now){
   f.addEventListener('pointercancel', ()=>{ dragging = false; });
 })();
 
-/* ---------- 机甲库（升级页顶部） ---------- */
+/* ---------- 机甲库（v1.6.0：按 T1~T7 阶段分组，每阶 3 台；高阶需进阶后才可解锁） ---------- */
+let garTier = 0;
 function renderGarage(){
   const box = $('#garage'); if(!box) return;
+  if(!garTier) garTier = state.tier;
+  garTier = Math.max(1, Math.min(state.tier, garTier));
+  const row = $('#tierRow');
+  if(row){
+    row.innerHTML='';
+    TIERS.forEach(tr=>{
+      const unlocked = tr.t <= state.tier;
+      const chip = document.createElement('button');
+      chip.type='button';
+      chip.className = 'tierChip'+(tr.t===garTier?' on':'')+(unlocked?'':' lock');
+      chip.textContent = (unlocked ? '' : '🔒 ') + 'T'+tr.t+' '+tr.name;
+      chip.addEventListener('click', ()=>{
+        if(tr.t > state.tier){ toast('先完成 T'+state.tier+' 阶段教材，进阶后才能解锁 T'+tr.t); return; }
+        garTier = tr.t; sfx.tap(); renderGarage();
+      });
+      row.appendChild(chip);
+    });
+  }
+  const tr = tierInfo(garTier);
+  const head = $('#tierHead');
+  if(head){
+    head.innerHTML = `T${tr.t} ${tr.name} <small>${tr.desc} · ${tr.t<=state.tier?'已解锁':'未解锁'}</small>`;
+  }
   box.innerHTML='';
-  MECHAS.forEach(m=>{
+  MECHAS.filter(m=>m.tier===garTier).forEach(m=>{
     const owned = !!state.mechas[m.id];
     const on = state.mecha === m.id;
+    const lockedTier = m.tier > state.tier;
     const card = document.createElement('div');
-    card.className = 'mcard'+(on?' on':'')+(owned?'':' locked');
+    card.className = 'mcard'+(on?' on cur':'')+(owned?'':' locked')+(lockedTier?' lockedT':'');
     card.dataset.mecha = m.id;
-    card.innerHTML = `<img src="${m.img}" alt=""><div class="mn">${m.name}</div><div class="mb">${m.bonus}</div>`;
+    card.innerHTML = `${on?'<div class="mtag">使用中</div>':(lockedTier?'<div class="mtag off">🔒 T'+m.tier+'</div>':'')}<img src="${m.img}" alt=""><div class="mn">${m.name}</div><div class="mw2" style="font-size:9.5px;font-weight:800;color:#9FE3FF">${m.w?m.w.name:''}</div><div class="mb">${m.bonus}</div>`;
     const btn = document.createElement('button');
     btn.type = 'button';
-    if(on){ btn.textContent = '使用中'; btn.disabled = true; }
+    if(lockedTier){ btn.textContent = '🔒 T'+m.tier+' 解锁'; btn.disabled = true; }
+    else if(on){ btn.textContent = '使用中'; btn.disabled = true; }
     else if(owned){
       btn.textContent = '出战';
       btn.addEventListener('click', ()=>{
         state.mecha = m.id; save(); sfx.tap();
-        renderGarage(); renderHome();
-        toast('已切换机甲：'+m.name);
+        renderUpgrade(); renderHome();
+        toast('已切换机甲：'+m.name+' · '+(m.w?m.w.name:''));
       });
     }else{
       btn.textContent = '⚙️ '+m.price;
       btn.disabled = state.coins < m.price;
       btn.addEventListener('click', ()=>{
-        if(state.coins < m.price) return;
+        if(state.coins < m.price || m.tier > state.tier) return;
         state.coins -= m.price; state.mechas[m.id] = 1; state.mecha = m.id;
         save(); sfx.right(); renderUpgrade(); renderHome();
         toast('解锁新机甲：'+m.name+'（已出战）');
@@ -2650,6 +2898,14 @@ function renderGarage(){
     card.appendChild(btn);
     box.appendChild(card);
   });
+  const note = $('#garNote');
+  if(note){
+    if(state.tier >= 7) note.textContent = '你已解锁最高阶段 T7。完成九年级全一册后领取终极奖励！';
+    else{
+      const nt = state.tier+1, nti = tierInfo(nt);
+      note.textContent = `当前最高阶段 T${state.tier} ${tierInfo(state.tier).name}。完成「${tierInfo(state.tier).desc}」全部单词即可进阶 T${nt} ${nti.name}，解锁 ${nti.grade} 的 3 台高级机甲（⚙️ +${nti.reward} 起）。`;
+    }
+  }
 }
 
 /* ---------- 升级 ---------- */
@@ -2698,37 +2954,55 @@ function renderPack(){
   const box = $('#packList'); box.innerHTML='';
   const pd = $('#packDetail'); if(pd){ pd.classList.remove('on'); pd.innerHTML=''; }
   PACK_GROUPS.forEach(g=>{
-    const keys = Object.keys(PACKS).filter(k=>PACKS[k].grp===g.id);
+    const keys = Object.keys(PACKS).filter(k=>PACKS[k].grp===g.id).sort((a,b)=>PACK_ORDER.indexOf(a)-PACK_ORDER.indexOf(b));
     if(!keys.length) return;
     const h = document.createElement('div');
     h.className='grpTitle'; h.textContent = g.title;
     box.appendChild(h);
+    let lastTier = -1;
     keys.forEach(key=>{
       const p = PACKS[key];
+      const lt = packTier(key);
+      const locked = lt > state.tier;
+      // v1.6.0：小学/初中教材按阶段 T1~T7 分组，未进阶的高年级教材加锁
+      if(lt > 0 && lt !== lastTier){
+        lastTier = lt;
+        const tr = tierInfo(lt);
+        const ts = tierStats(lt);
+        const div = document.createElement('div');
+        div.className='tierDiv';
+        div.innerHTML = `<span>T${tr.t} ${tr.name} · ${tr.grade}</span><small>${lt<=state.tier ? (ts.done ? '✅ 已学完，可进阶' : '已解锁 · 已学 '+ts.learned+'/'+ts.total) : '🔒 进阶 T'+lt+' 解锁'}</small>`;
+        box.appendChild(div);
+      }
       const st = packStats(p);
       const done = st.learned >= st.total;
-      const badge = done ? `<span class="done${st.master>=st.total?' gold':''}">${st.master>=st.total?'🏆 全部熟练':'✅ 已学完'}</span>` : '';
+      const badge = locked ? `<span class="done" style="background:#8A9CB2;color:#E8F1FF">🔒 未解锁</span>`
+        : (done ? `<span class="done${st.master>=st.total?' gold':''}">${st.master>=st.total?'🏆 全部熟练':'✅ 已学完'}</span>` : '');
       const card = document.createElement('div');
-      card.className='card packCard'+(state.pack===key?' active':'');
+      card.className='card packCard'+(state.pack===key?' active':'')+(locked?' lockedPack':'');
       card.innerHTML = `
         <div class="ico">${p.ico}</div>
         <div class="info">
-          <div class="nm">${p.name}${badge}</div>
+          <div class="nm">${lt>0?`<span class="tierTag">T${lt}</span>`:''}${p.name}${badge}</div>
           <div class="words">共 ${st.total} 词 · 已学 ${st.learned} · 熟练 ${st.master}</div>
-          <div class="more">点卡片查看全部单词 ▸</div>
+          <div class="more">${locked ? '🔒 完成 T'+state.tier+' 阶段教材并进阶后解锁' : '点卡片查看全部单词 ▸'}</div>
         </div>`;
       card.addEventListener('click', ev=>{
         if(ev.target.closest('button')) return;
+        if(locked){ toast('完成 T'+state.tier+' 阶段教材并进阶，即可解锁「'+p.name+'」'); return; }
         openPackDetail(key);
       });
       const btn = document.createElement('button');
       btn.className='buy';
-      btn.textContent = state.pack===key ? '使用中' : '选择';
-      btn.disabled = state.pack===key;
-      btn.addEventListener('click', ()=>{
-        state.pack = key; save(); renderPack(); sfx.tap();
-        toast('已切换教材：'+p.name);
-      });
+      if(locked){ btn.textContent = '🔒 T'+lt+' 解锁'; btn.disabled = true; }
+      else{
+        btn.textContent = state.pack===key ? '使用中' : '选择';
+        btn.disabled = state.pack===key;
+        btn.addEventListener('click', ()=>{
+          state.pack = key; save(); renderPack(); sfx.tap(); renderHome();
+          toast('已切换教材：'+p.name);
+        });
+      }
       card.appendChild(btn);
       box.appendChild(card);
     });
@@ -2804,6 +3078,7 @@ function cycleMecha(dir){
 }
 $('#mechPrev').addEventListener('click', ()=>{ cycleMecha(-1); });
 $('#mechNext').addEventListener('click', ()=>{ cycleMecha(1); });
+const advB = $('#advBanner'); if(advB) advB.addEventListener('click', ()=>{ sfx.tap(); openAdvance(); });
 $('#hotUpgrade').addEventListener('click', ()=>{ sfx.tap(); renderUpgrade(); show('upgrade'); });
 $('#hotPack').addEventListener('click', ()=>{ sfx.tap(); renderPack(); show('pack'); });
 $('#btnSpeak').addEventListener('click', ()=>{ const q = quiz.list[quiz.idx]; if(q) say(q.answer.en); });
