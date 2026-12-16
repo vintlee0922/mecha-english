@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>机甲猎人 · 英语出击 v1.5.0</title>
+<title>机甲猎人 · 英语出击 v1.5.1</title>
 <meta name="description" content="机甲猎人·英语出击：7-10 岁孩子的机甲射击英语单词游戏。先做神经搭桥练习，再出击打海怪，答对单词充能复活，可选珠海中小学教材词汇。">
 <meta name="theme-color" content="#0B1B2E">
 <meta name="mobile-web-app-capable" content="yes">
@@ -892,7 +892,7 @@ button.qpop{animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
     <button class="hot" id="hotAttack" aria-label="出击"><span class="hi">🚀</span><span class="hl">出击</span></button>
     <button class="hot" id="hotUpgrade" aria-label="升级"><span class="hi">⬆️</span><span class="hl">升级</span></button>
     <button class="hot" id="hotPack" aria-label="词包"><span class="hi">🎒</span><span class="hl">词包</span></button>
-    <div id="ver">v1.5.0</div>
+    <div id="ver">v1.5.1</div>
     <div id="learnedTxt"></div>
     <button id="muteBtn" aria-label="声音开关">🔊</button>
     <button id="installBtn" class="hidden" aria-label="安装到桌面">⬇︎ 安装到桌面</button>
@@ -1068,7 +1068,7 @@ button.qpop{animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
 
 <script>
 /* =========================================================
-   机甲猎人 · 英语出击  v1.5.0
+   机甲猎人 · 英语出击  v1.5.1
    结构：状态 → 渲染 → 各屏交互 → 战斗循环
    ========================================================= */
 
@@ -1616,23 +1616,54 @@ function playMusic(name){
 }
 function unlockMusic(){ musicUnlocked = true; playMusic(musicWanted); }
 
-/* ---------- 英语发音（Web Speech API） ---------- */
-let voice = null;
+/* ---------- 英语发音（v1.5.1）：在线真人词典发音优先（即时、有声）+ 本地 TTS 兜底，点下即响不延迟 ---------- */
+let voice = null, voiceTick = 0;
 function pickVoice(){
   if(!window.speechSynthesis) return;
-  const vs = speechSynthesis.getVoices().filter(v=>/en(-|_)?(US|GB)?/i.test(v.lang));
-  voice = vs.find(v=>/female|samantha|zira|google us english/i.test(v.name)) || vs[0] || null;
+  const vs = speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+  voice = vs.find(v=>/US/i.test(v.lang) && /female|samantha|zira|google|natural|aria|jenny/i.test(v.name))
+        || vs.find(v=>/US/i.test(v.lang)) || vs[0] || null;
+  if(voice) voiceTick++;
 }
 if(window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text){
+let ttsAudio = null, ttsSeq = 0;
+function ttsUrl(text){ return 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(text) + '&type=1'; }
+function speakLocal(text){
   if(!window.speechSynthesis || MUTED) return;
   try{
-    speechSynthesis.cancel();
+    const busy = speechSynthesis.speaking || speechSynthesis.pending;
+    if(busy) speechSynthesis.cancel();
+    if(!voice) pickVoice();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = .82; u.pitch = 1.06;
+    u.lang = 'en-US'; u.rate = .92; u.pitch = 1.05; u.volume = 1;
     if(voice) u.voice = voice;
-    speechSynthesis.speak(u);
+    // Chrome：正在朗读时先 cancel 再立刻 speak 会被吞掉；只在这种情况才让出一帧，其余立即播
+    if(busy) setTimeout(()=>{ try{ speechSynthesis.speak(u); }catch(e){} }, 40);
+    else speechSynthesis.speak(u);
   }catch(e){}
+}
+function say(text){
+  if(!text || MUTED) return;
+  const seq = ++ttsSeq;
+  if(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)){
+    try{ speechSynthesis.cancel(); }catch(e){}
+  }
+  // 1) 词典真人发音（mp3 短音频，起播快、发音准）
+  try{
+    if(!ttsAudio){ ttsAudio = new Audio(); ttsAudio.preload = 'auto'; }
+    ttsAudio.onerror = null;
+    ttsAudio.pause();
+    ttsAudio.src = ttsUrl(text);
+    ttsAudio.load();
+    const p = ttsAudio.play();
+    if(p && p.then){
+      p.then(()=>{ if(seq !== ttsSeq) ttsAudio.pause(); })
+       .catch(()=>{ if(seq === ttsSeq) speakLocal(text); });   // 被拦 / 无网络 → 本地 TTS 兜底
+    }
+    ttsAudio.onerror = ()=>{ if(seq === ttsSeq) speakLocal(text); };
+    return;
+  }catch(e){}
+  speakLocal(text);
 }
 
 /* ---------- 主界面：按图片坐标铺热区 ---------- */
@@ -1774,8 +1805,7 @@ function renderQuestion(){
     b.addEventListener('click', ()=>answer(b, o, q));
     box.appendChild(b);
   });
-  const tk = quiz.token;
-  setTimeout(()=>{ if(tk === quiz.token) say(q.answer.en); }, 260);
+  say(q.answer.en);   // 题目出现即朗读，无需等待
 }
 function answer(btn, opt, q){
   if(quiz.locked) return;
@@ -1808,7 +1838,7 @@ function finishPractice(){
   $('#driftPower').textContent = 'Lv'+powerLv();
   $('#driftWords').innerHTML = '本关战场单词：<b>'+quiz.list.map(q=>q.answer.en).join(' · ')+'</b>';
   show('drift');
-  setTimeout(()=>say(state.sync>=85?'Ready to launch':'Good job'), 300);
+  say(state.sync>=85?'Ready to launch':'Good job');
 }
 function powerLv(){ // 火力等级：同步率 + 火力核心 + 机甲被动（最高 9 级）
   return Math.max(1, Math.min(9, Math.round(state.sync/22) + eff('power')));
