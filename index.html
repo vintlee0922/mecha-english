@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>机甲猎人 · 英语出击 v1.4.0</title>
+<title>机甲猎人 · 英语出击 v1.5.0</title>
 <meta name="description" content="机甲猎人·英语出击：7-10 岁孩子的机甲射击英语单词游戏。先做神经搭桥练习，再出击打海怪，答对单词充能复活，可选珠海中小学教材词汇。">
 <meta name="theme-color" content="#0B1B2E">
 <meta name="mobile-web-app-capable" content="yes">
@@ -87,7 +87,7 @@ body{
 
 .hot{
   position:absolute; border:none; background:transparent; border-radius:50%;
-  transform:translate(-50%,-50%); cursor:pointer; padding:0;
+  transform-origin:center; cursor:pointer; padding:0;
 }
 .hot::after{
   content:""; position:absolute; inset:0; border-radius:50%;
@@ -713,14 +713,14 @@ button{
   transition:transform .3s cubic-bezier(.34,1.9,.45,1), box-shadow .12s ease, filter .15s ease, opacity .15s ease;
 }
 .speaker{transition:transform .3s cubic-bezier(.34,1.9,.45,1), box-shadow .12s ease}
-button:active:not(:disabled){transform:scale(.88); transition-duration:.06s}
-.hot:active{transform:translate(-50%,-50%) scale(.84); transition-duration:.06s}
-.btn:active{transform:translateY(2px) scale(.92); transition-duration:.06s; box-shadow:0 2px 0 var(--ink), inset 0 4px 0 rgba(255,255,255,.35)}
-.buy:active:not(:disabled), .cqOpt:active:not(:disabled), .opt:active:not(:disabled){transform:scale(.88); transition-duration:.06s; box-shadow:0 1px 0 var(--ink), inset 0 3px 0 rgba(255,255,255,.3)}
-.cqSpk:active, .back:active, .quit:active, .spk:active, #muteBtn:active, #installBtn:active{transform:scale(.84); transition-duration:.06s}
-/* 点下去的一下 Q 弹：JS 给被点的按钮加 .qpop，弹性放大回弹（不动用 transform 定位的热区按钮，避免位移） */
-@keyframes qJelly{0%{transform:scale(.86)}45%{transform:scale(1.1)}70%{transform:scale(.96)}100%{transform:scale(1)}}
-button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
+button:active:not(:disabled){scale:.88; transition-duration:.06s}
+.hot:active{scale:.84; transition-duration:.06s; transform:none}
+.btn:active:not(:disabled){scale:.92; transition-duration:.06s; box-shadow:0 2px 0 var(--ink), inset 0 4px 0 rgba(255,255,255,.35)}
+.buy:active:not(:disabled), .cqOpt:active:not(:disabled), .opt:active:not(:disabled){scale:.88; transition-duration:.06s; box-shadow:0 1px 0 var(--ink), inset 0 3px 0 rgba(255,255,255,.3)}
+.cqSpk:active, .back:active, .quit:active, .spk:active, #muteBtn:active, #installBtn:active{scale:.84; transition-duration:.06s}
+/* 点下去的一下 Q 弹：用独立 scale 属性，不碰定位用的 transform，避免任何位移跳动 */
+@keyframes qJelly{0%{scale:.86}45%{scale:1.1}70%{scale:.96}100%{scale:1}}
+button.qpop{animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
 
 /* ===== v1.2.0：升级卡片等级标签 / 满级态 ===== */
 .card .ulv{font-size:11px;font-weight:900;color:#FFD79A;margin-left:5px;letter-spacing:.3px}
@@ -750,21 +750,21 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
   position:absolute; z-index:6; display:grid; place-items:center; padding:0; cursor:pointer;
   border-radius:50%; border:3px solid rgba(255,255,255,.85); color:#fff;
   background:rgba(8,25,44,.72); box-shadow:0 3px 0 rgba(0,0,0,.45), 0 0 12px rgba(120,200,255,.35);
-  font-family:inherit; font-weight:900; line-height:1; transform:translate(-50%,-50%);
-  transition:transform .34s cubic-bezier(.34,1.9,.45,1), background .15s;
+  font-family:inherit; font-weight:900; line-height:1; transform:none; transform-origin:center;
+  transition:scale .34s cubic-bezier(.34,1.9,.45,1), background .15s;
 }
-.mArrow:hover{transform:translate(-50%,-50%) scale(1.14); background:rgba(24,62,110,.9)}
-.mArrow:active{transform:translate(-50%,-50%) scale(.82); transition-duration:.06s}
+.mArrow:hover{scale:1.14}
+.mArrow:active{scale:.82; transition-duration:.06s}
 .mArrow:disabled{opacity:.35; cursor:default}
 #mechName{
   position:absolute; z-index:6; transform:translate(-50%,-50%); pointer-events:none; white-space:nowrap;
   font-weight:900; letter-spacing:1.5px; color:#FFE2A8; text-shadow:0 2px 0 rgba(0,0,0,.75), 0 0 12px rgba(255,170,60,.45);
 }
 /* 主页 3 个出击按钮：鼠标移进放大回弹 + 高亮光圈，移出弹性缩回 */
-.hot{transition:transform .34s cubic-bezier(.34,1.95,.45,1)}
-.hot:hover{transform:translate(-50%,-50%) scale(1.09)}
+.hot{transition:scale .34s cubic-bezier(.34,1.95,.45,1), box-shadow .15s}
+.hot:hover{scale:1.09}
 .hot:hover::after{box-shadow:0 0 0 6px rgba(255,255,255,.5), 0 0 28px 10px rgba(255,255,255,.42)}
-.hot:active{transform:translate(-50%,-50%) scale(.83); transition-duration:.06s}
+.hot:active{scale:.83}
 @media (hover:none){.hot:active::after{box-shadow:0 0 0 6px rgba(255,255,255,.55), 0 0 26px 8px rgba(255,255,255,.45)}}
 
 /* 教材卡片：已学完标记 + 详情弹窗 */
@@ -813,6 +813,48 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
 .muzzle.w-laser{background:radial-gradient(circle,#fff 0%,#9CFFD8 40%,rgba(60,255,170,0) 70%);width:6%}
 .muzzle.w-quantum{background:radial-gradient(circle,#fff 0%,#C9A2FF 35%,rgba(120,70,255,0) 72%);width:9%}
 .muzzle.w-gold{background:radial-gradient(circle,#fff 0%,#FFE9A0 40%,rgba(255,190,60,0) 72%);width:10%}
+
+/* ===== v1.5.0：糖果风按钮（糖衣高光 + 圆润描边 + 立体底） ===== */
+.hot{
+  border:4px solid #6B1230;
+  background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.92) 0 8%, rgba(255,255,255,.32) 20%, transparent 44%), linear-gradient(#FF9DB8 0%, #FF5C84 52%, #E22B5E 100%);
+  box-shadow:0 6px 0 #7A1A3A, 0 12px 18px rgba(0,0,0,.35), inset 0 -9px 14px rgba(120,10,45,.4), inset 0 5px 0 rgba(255,255,255,.5);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; color:#fff; text-align:center;
+}
+#hotUpgrade{border-color:#0E3364; background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.92) 0 8%, rgba(255,255,255,.32) 20%, transparent 44%), linear-gradient(#9FE2FF 0%, #3EA7FF 52%, #1E6FE0 100%); box-shadow:0 6px 0 #123E7C, 0 12px 18px rgba(0,0,0,.35), inset 0 -9px 14px rgba(8,45,110,.4), inset 0 5px 0 rgba(255,255,255,.5)}
+#hotPack{border-color:#7A4A08; background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.92) 0 8%, rgba(255,255,255,.32) 20%, transparent 44%), linear-gradient(#FFF0A0 0%, #FFC83E 52%, #F29A12 100%); box-shadow:0 6px 0 #8A520A, 0 12px 18px rgba(0,0,0,.35), inset 0 -9px 14px rgba(150,80,5,.4), inset 0 5px 0 rgba(255,255,255,.55)}
+.hot .hi{line-height:1; filter:drop-shadow(0 2px 0 rgba(0,0,0,.28)); pointer-events:none}
+.hot .hl{font-weight:900; letter-spacing:1px; line-height:1.05; text-shadow:0 2px 0 rgba(0,0,0,.32); pointer-events:none}
+#hotPack .hl{color:#4A2600; text-shadow:0 2px 0 rgba(255,255,255,.45)}
+
+.buy, .mcard button, .speaker, .cqSpk{
+  border-color:#4A2B12; border-radius:999px; text-shadow:0 2px 0 rgba(120,50,0,.45);
+  background:radial-gradient(circle at 28% 20%, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.18) 32%, transparent 55%), linear-gradient(#FFD98F 0%, #FFA63C 52%, #F07C16 100%);
+  box-shadow:0 4px 0 #7A4410, 0 8px 12px rgba(0,0,0,.28), inset 0 4px 0 rgba(255,255,255,.55), inset 0 -5px 8px rgba(130,60,5,.3);
+}
+.buy:disabled, .mcard button:disabled{
+  background:radial-gradient(circle at 28% 20%, rgba(255,255,255,.35) 0 10%, transparent 45%), linear-gradient(#8A9CB2 0%, #5E7189 52%, #46586E 100%);
+  border-color:#2C3A4B; box-shadow:0 4px 0 #1E2A38, inset 0 3px 0 rgba(255,255,255,.25); text-shadow:none; color:#D3DEEC;
+}
+.card.maxed .buy{background:radial-gradient(circle at 28% 20%, rgba(255,255,255,.75) 0 10%, transparent 50%), linear-gradient(#A8F5C4 0%, #4EDB8A 52%, #1FAA58 100%); border-color:#0F5A2E; box-shadow:0 4px 0 #145F33, inset 0 4px 0 rgba(255,255,255,.5)}
+.btn{
+  border-radius:999px; border-color:#4A2B12; text-shadow:0 2px 0 rgba(0,0,0,.32);
+  background:radial-gradient(circle at 28% 18%, rgba(255,255,255,.75) 0 9%, rgba(255,255,255,.18) 30%, transparent 55%), linear-gradient(#FFD98F 0%, #FFA63C 52%, #F07C16 100%);
+  box-shadow:0 5px 0 #7A4410, 0 10px 16px rgba(0,0,0,.3), inset 0 4px 0 rgba(255,255,255,.55);
+}
+.btn.blue{background:radial-gradient(circle at 28% 18%, rgba(255,255,255,.8) 0 9%, rgba(255,255,255,.2) 30%, transparent 55%), linear-gradient(#A6E4FF 0%, #4CB2FF 52%, #1F78E6 100%); border-color:#0E3A76; box-shadow:0 5px 0 #123E7C, 0 10px 16px rgba(0,0,0,.3), inset 0 4px 0 rgba(255,255,255,.55)}
+.btn.green{background:radial-gradient(circle at 28% 18%, rgba(255,255,255,.8) 0 9%, rgba(255,255,255,.2) 30%, transparent 55%), linear-gradient(#A8F5C4 0%, #4EDB8A 52%, #1FAA58 100%); border-color:#0F5A2E; box-shadow:0 5px 0 #145F33, 0 10px 16px rgba(0,0,0,.3), inset 0 4px 0 rgba(255,255,255,.55)}
+.btn.ghost{background:radial-gradient(circle at 28% 18%, rgba(255,255,255,.5) 0 9%, transparent 45%), linear-gradient(#6C8FB8 0%, #3F6188 52%, #2B4768 100%); border-color:#16273C; box-shadow:0 5px 0 #16273C, 0 10px 16px rgba(0,0,0,.3), inset 0 4px 0 rgba(255,255,255,.38); color:#EAF4FF}
+.opt, .cqOpt{
+  border-radius:999px; border:3px solid #0E3A76; color:#fff; text-shadow:0 2px 0 rgba(0,20,60,.4);
+  background:radial-gradient(circle at 24% 16%, rgba(255,255,255,.7) 0 8%, rgba(255,255,255,.18) 26%, transparent 48%), linear-gradient(#9ADFFF 0%, #4AAEFF 52%, #227CE6 100%);
+  box-shadow:0 5px 0 #123E7C, 0 9px 14px rgba(0,0,0,.28), inset 0 4px 0 rgba(255,255,255,.5);
+}
+.opt.right, .cqOpt.right{background:radial-gradient(circle at 24% 16%, rgba(255,255,255,.75) 0 8%, transparent 46%), linear-gradient(#9BF5BF 0%, #3FD47F 55%, #1FA355 100%); border-color:#0F5A2E; color:#fff; text-shadow:0 2px 0 rgba(0,50,20,.4); box-shadow:0 5px 0 #145F33, inset 0 4px 0 rgba(255,255,255,.5)}
+.opt.wrong, .cqOpt.wrong{background:radial-gradient(circle at 24% 16%, rgba(255,255,255,.7) 0 8%, transparent 46%), linear-gradient(#FFA9A0 0%, #F5584A 55%, #D22F22 100%); border-color:#701410; color:#fff}
+.topbar .back{border-radius:50%; border-color:#0E3A76; background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.8) 0 9%, transparent 42%), linear-gradient(#9ADFFF 0%, #4AAEFF 52%, #227CE6 100%); box-shadow:0 4px 0 #123E7C, inset 0 3px 0 rgba(255,255,255,.5)}
+.mArrow{border-color:#6B1230; background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.9) 0 9%, rgba(255,255,255,.28) 24%, transparent 48%), linear-gradient(#FF9DB8 0%, #FF5C84 52%, #E22B5E 100%); box-shadow:0 4px 0 #7A1A3A, 0 8px 12px rgba(0,0,0,.3), inset 0 3px 0 rgba(255,255,255,.5); color:#fff; text-shadow:0 2px 0 rgba(90,10,35,.45)}
+.mcard.on{border-color:#FF8BB0; box-shadow:0 0 0 2px rgba(255,120,160,.4), inset 0 0 16px rgba(255,120,160,.18)}
 </style>
 </head>
 <body>
@@ -847,10 +889,10 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
       <span class="tx">同步率 <b id="syncTxt">80%</b></span>
       <div class="fill" id="syncFill"></div>
     </div>
-    <button class="hot" id="hotAttack" aria-label="出击"></button>
-    <button class="hot" id="hotUpgrade" aria-label="升级"></button>
-    <button class="hot" id="hotPack" aria-label="词包"></button>
-    <div id="ver">v1.4.0</div>
+    <button class="hot" id="hotAttack" aria-label="出击"><span class="hi">🚀</span><span class="hl">出击</span></button>
+    <button class="hot" id="hotUpgrade" aria-label="升级"><span class="hi">⬆️</span><span class="hl">升级</span></button>
+    <button class="hot" id="hotPack" aria-label="词包"><span class="hi">🎒</span><span class="hl">词包</span></button>
+    <div id="ver">v1.5.0</div>
     <div id="learnedTxt"></div>
     <button id="muteBtn" aria-label="声音开关">🔊</button>
     <button id="installBtn" class="hidden" aria-label="安装到桌面">⬇︎ 安装到桌面</button>
@@ -1026,7 +1068,7 @@ button.qpop:not(.hot){animation:qJelly .36s cubic-bezier(.34,1.6,.5,1)}
 
 <script>
 /* =========================================================
-   机甲猎人 · 英语出击  v1.4.0
+   机甲猎人 · 英语出击  v1.5.0
    结构：状态 → 渲染 → 各屏交互 → 战斗循环
    ========================================================= */
 
@@ -1083,7 +1125,11 @@ function wordCat(w){
 const STAGE_BGS = {1:'assets/bg-harbor.jpg', 2:'assets/bg-stage2.jpg', 3:'assets/bg-stage3.jpg', 4:'assets/bg-stage4.jpg', 5:'assets/bg-stage5.jpg', 6:'assets/bg-stage6.jpg', 7:'assets/bg-stage7.jpg', 8:'assets/bg-stage8.jpg'};
 
 /* ---------- 词库（全部为单个英文单词，空格分隔；en|中文|emoji） ---------- */
-const W = s => s.trim().split(/\s+/).map(t=>{ const a = t.split('|'); return {en:a[0], zh:a[1], emo:a[2]||'📘'}; });
+const W = s => {
+  const seen = {}; const out = [];
+  s.trim().split(/\s+/).forEach(t=>{ const a = t.split('|'); if(seen[a[0]]) return; seen[a[0]] = 1; out.push({en:a[0], zh:a[1], emo:a[2]||'📘', ipa:a[3]||''}); });
+  return out;
+};
 /* 教材词汇按人教 PEP（珠海小学）/ 人教新目标（珠海初中）各册常见单元主题精选 */
 const PACKS = {
   pep3a:{grp:'pri', ico:'📗', name:'三年级上册', words:W(`
@@ -1091,7 +1137,15 @@ const PACKS = {
     eye|眼睛|👁️ ear|耳朵|👂 nose|鼻子|👃 mouth|嘴巴|👄 hand|手|🖐️ head|头|🙂
     cat|猫|🐱 dog|狗|🐶 duck|鸭子|🦆 pig|猪|🐷 bird|鸟|🐦 panda|熊猫|🐼 monkey|猴子|🐵
     cake|蛋糕|🍰 bread|面包|🍞 milk|牛奶|🥛 egg|鸡蛋|🥚
-    red|红色|🔴 blue|蓝色|🔵 yellow|黄色|🟡 green|绿色|🟢`)},
+    red|红色|🔴 blue|蓝色|🔵 yellow|黄色|🟡 green|绿色|🟢
+    face|脸|😊|/feɪs/ arm|手臂|💪|/ɑːrm/ leg|腿|🦵|/leɡ/ foot|脚|🦶|/fʊt/ body|身体|🧍|/ˈbɑːdi/
+    school|学校|🏫|/skuːl/ teacher|老师|👩‍🏫|/ˈtiːtʃər/ student|学生|🧑‍🎓|/ˈstjuːdnt/ friend|朋友|🤝|/frend/ boy|男孩|👦|/bɔɪ/ girl|女孩|👧|/ɡɜːrl/
+    rabbit|兔子|🐰|/ˈræbɪt/ elephant|大象|🐘|/ˈelɪfənt/ tiger|老虎|🐯|/ˈtaɪɡər/ zoo|动物园|🦁|/zuː/ fish|鱼|🐟|/fɪʃ/
+    rice|米饭|🍚|/raɪs/ water|水|💧|/ˈwɔːtər/ juice|果汁|🧃|/dʒuːs/ orange|橙子|🍊|/ˈɔːrɪndʒ/ banana|香蕉|🍌|/bəˈnænə/
+    black|黑色|⚫|/blæk/ white|白色|⚪|/waɪt/ brown|棕色|🟤|/braʊn/ pink|粉色|🌸|/pɪŋk/
+    hello|你好|👋|/həˈloʊ/ goodbye|再见|👋|/ˌɡʊdˈbaɪ/ one|一|1️⃣|/wʌn/ two|二|2️⃣|/tuː/ three|三|3️⃣|/θriː/
+    four|四|4️⃣|/fɔːr/ five|五|5️⃣|/faɪv/ six|六|6️⃣|/sɪks/ seven|七|7️⃣|/ˈsevn/ eight|八|8️⃣|/eɪt/ nine|九|9️⃣|/naɪn/ ten|十|🔟|/ten/
+    happy|开心的|😄|/ˈhæpi/ big|大的|🐘|/bɪɡ/ small|小的|🐭|/smɔːl/ long|长的|📏|/lɔːŋ/ short|短的|📐|/ʃɔːrt/`)},
 
   pep3b:{grp:'pri', ico:'📗', name:'三年级下册', words:W(`
     boy|男孩|👦 girl|女孩|👧 teacher|老师|👩‍🏫 student|学生|🧑‍🎓 dad|爸爸|👨 mum|妈妈|👩
@@ -1099,7 +1153,13 @@ const PACKS = {
     thin|瘦的|🪶 tall|高的|🦒 short|矮的|🐧 big|大的|🐘 small|小的|🐭
     apple|苹果|🍎 banana|香蕉|🍌 pear|梨|🍐 orange|橙子|🍊 watermelon|西瓜|🍉 strawberry|草莓|🍓 grape|葡萄|🍇
     desk|书桌|🪑 chair|椅子|🪑 cap|帽子|🧢 ball|球|⚽ car|小汽车|🚗 boat|小船|⛵ kite|风筝|🪁
-    morning|早上|🌅 night|夜晚|🌙`)},
+    morning|早上|🌅 night|夜晚|🌙
+    man|男人|👨|/mæn/ woman|女人|👩|/ˈwʊmən/ family|家庭|👨‍👩‍👧|/ˈfæməli/ father|父亲|👨|/ˈfɑːðər/ mother|母亲|👩|/ˈmʌðər/ son|儿子|👦|/sʌn/ daughter|女儿|👧|/ˈdɔːtər/ uncle|叔叔|👨|/ˈʌŋkl/ aunt|阿姨|👩|/ænt/
+    peach|桃子|🍑|/piːtʃ/ kiwi|猕猴桃|🥝|/ˈkiːwi/ lemon|柠檬|🍋|/ˈlemən/ mango|芒果|🥭|/ˈmæŋɡoʊ/ cherry|樱桃|🍒|/ˈtʃeri/
+    pen|钢笔|🖊️|/pen/ ruler|尺子|📏|/ˈruːlər/ book|书|📕|/bʊk/ bag|书包|🎒|/bæɡ/ box|盒子|📦|/bɑːks/
+    in|在…里|📥|/ɪn/ on|在…上|📤|/ɑːn/ under|在…下|⬇️|/ˈʌndər/ near|在…附近|📍|/nɪr/
+    giraffe|长颈鹿|🦒|/dʒəˈræf/ deer|鹿|🦌|/dɪr/ fox|狐狸|🦊|/fɑːks/ wolf|狼|🐺|/wʊlf/ lion|狮子|🦁|/ˈlaɪən/ zebra|斑马|🦓|/ˈziːbrə/
+    cute|可爱的|🥰|/kjuːt/ funny|滑稽的|🤣|/ˈfʌni/ like|喜欢|❤️|/laɪk/ love|爱|💖|/lʌv/ run|跑|🏃|/rʌn/ jump|跳|🤸|/dʒʌmp/ sing|唱歌|🎤|/sɪŋ/ dance|跳舞|💃|/dæns/ draw|画画|🎨|/drɔː/ sleep|睡觉|😴|/sliːp/`)},
 
   pep4a:{grp:'pri', ico:'📘', name:'四年级上册', words:W(`
     classroom|教室|🏫 window|窗户|🪟 door|门|🚪 picture|图画|🖼️ light|灯|💡 computer|电脑|💻 wall|墙|🧱 floor|地板|🟫
@@ -1107,41 +1167,74 @@ const PACKS = {
     hat|帽子|🎩 dress|连衣裙|👗 skirt|短裙|👚 coat|外套|🧥 sweater|毛衣|🧶 shirt|衬衫|👔 shoes|鞋子|👟 sock|袜子|🧦
     beef|牛肉|🥩 chicken|鸡肉|🍗 soup|汤|🍲 noodle|面条|🍜 vegetable|蔬菜|🥬 knife|刀|🔪 fork|叉子|🍴 spoon|勺子|🥄 chopsticks|筷子|🥢
     bedroom|卧室|🛏️ kitchen|厨房|🍳 bathroom|浴室|🛁 phone|电话|📱 sofa|沙发|🛋️ fridge|冰箱|🧊
-    doctor|医生|🩺 cook|厨师|👨‍🍳 driver|司机|🚕 farmer|农民|👨‍🌾 nurse|护士|👩‍⚕️ uncle|叔叔|👨 aunt|阿姨|👩 cousin|表亲|🧑 baby|宝宝|👶`)},
+    doctor|医生|🩺 cook|厨师|👨‍🍳 driver|司机|🚕 farmer|农民|👨‍🌾 nurse|护士|👩‍⚕️ uncle|叔叔|👨 aunt|阿姨|👩 cousin|表亲|🧑 baby|宝宝|👶
+    blackboard|黑板|📋|/ˈblækbɔːrd/ fan|风扇|🌀|/fæn/ teacher|老师|👩‍🏫|/ˈtiːtʃər/ student|学生|🧑‍🎓|/ˈstjuːdnt/ classmate|同学|🧑‍🤝‍🧑|/ˈklæsmeɪt/ library|图书馆|📚|/ˈlaɪbreri/
+    pants|裤子|👖|/pænts/ shorts|短裤|🩳|/ʃɔːrts/ tee|T恤|👕|/tiː/
+    rice|米饭|🍚|/raɪs/ fish|鱼|🐟|/fɪʃ/ bread|面包|🍞|/bred/ egg|鸡蛋|🥚|/eɡ/ milk|牛奶|🥛|/mɪlk/ water|水|💧|/ˈwɔːtər/ table|桌子|🪑|/ˈteɪbl/ bed|床|🛏️|/bed/
+    home|家|🏠|/hoʊm/ room|房间|🚪|/ruːm/ study|书房|📚|/ˈstʌdi/ dad|爸爸|👨|/dæd/ mum|妈妈|👩|/mʌm/ family|家庭|👨‍👩‍👧|/ˈfæməli/ brother|兄弟|👦|/ˈbrʌðər/ sister|姐妹|👧|/ˈsɪstər/ parent|父母|👫|/ˈperənt/
+    worker|工人|👷|/ˈwɜːrkər/ police|警察|👮|/pəˈliːs/ postman|邮递员|📮|/ˈpoʊstmən/ singer|歌手|🎤|/ˈsɪŋər/ writer|作家|✍️|/ˈraɪtər/ artist|画家|🎨|/ˈɑːrtɪst/
+    help|帮助|🤝|/help/ open|打开|🔓|/ˈoʊpən/ close|关闭|🔒|/kloʊz/ clean|打扫|🧹|/kliːn/`)},
 
   pep4b:{grp:'pri', ico:'📘', name:'四年级下册', words:W(`
     playground|操场|🏟️ garden|花园|🌷 library|图书馆|📚 canteen|食堂|🍽️ gym|体育馆|🏀
     breakfast|早餐|🥣 lunch|午餐|🍱 dinner|晚餐|🍲 cold|冷的|🥶 cool|凉爽的|🍃 warm|温暖的|🌤️ hot|热的|🥵
     sunny|晴朗的|☀️ windy|有风的|🌬️ cloudy|多云的|☁️ snowy|下雪的|❄️ rainy|下雨的|🌧️
     tomato|西红柿|🍅 potato|土豆|🥔 carrot|胡萝卜|🥕 horse|马|🐴 cow|奶牛|🐮 sheep|绵羊|🐑 hen|母鸡|🐔 farm|农场|🚜
-    glove|手套|🧤 scarf|围巾|🧣 umbrella|雨伞|☂️ sunglasses|太阳镜|🕶️ jacket|夹克|🧥`)},
+    glove|手套|🧤 scarf|围巾|🧣 umbrella|雨伞|☂️ sunglasses|太阳镜|🕶️ jacket|夹克|🧥
+    weather|天气|🌦️|/ˈweðər/ spring|春天|🌱|/sprɪŋ/ summer|夏天|🌞|/ˈsʌmər/ autumn|秋天|🍂|/ˈɔːtəm/ winter|冬天|❄️|/ˈwɪntər/ degree|度|🌡️|/dɪˈɡriː/
+    apple|苹果|🍎|/ˈæpəl/ orange|橙子|🍊|/ˈɔːrɪndʒ/ pear|梨|🍐|/per/ grape|葡萄|🍇|/ɡreɪp/ watermelon|西瓜|🍉|/ˈwɔːtərmelən/
+    dress|连衣裙|👗|/dres/ hat|帽子|🎩|/hæt/ shirt|衬衫|👔|/ʃɜːrt/ skirt|短裙|👚|/skɜːrt/ coat|外套|🧥|/koʊt/ pants|裤子|👖|/pænts/
+    cat|猫|🐱|/kæt/ dog|狗|🐶|/dɔːɡ/ rabbit|兔子|🐰|/ˈræbɪt/ duck|鸭子|🦆|/dʌk/ lamb|小羊|🐑|/læm/ goat|山羊|🐐|/ɡoʊt/
+    school|学校|🏫|/skuːl/ music|音乐|🎵|/ˈmjuːzɪk/ art|美术|🎨|/ɑːrt/ time|时间|⏰|/taɪm/ o'clock|…点钟|🕐|/əˈklɑːk/ homework|作业|📝|/ˈhoʊmwɜːrk/ class|课堂|🏫|/klæs/
+    first|第一|🥇|/fɜːrst/ second|第二|🥈|/ˈsekənd/ go|去|🚶|/ɡoʊ/ come|来|👋|/kʌm/ play|玩|🎮|/pleɪ/ read|读|📖|/riːd/ write|写|✍️|/raɪt/
+    listen|听|👂|/ˈlɪsn/ speak|说|🗣️|/spiːk/ watch|观看|📺|/wɑːtʃ/ eat|吃|🍽️|/iːt/ drink|喝|🥤|/drɪŋk/`)},
 
   pep5a:{grp:'pri', ico:'📙', name:'五年级上册', words:W(`
     old|年老的|👴 young|年轻的|🧒 funny|滑稽的|🤣 kind|友善的|💗 strict|严格的|😠 polite|有礼貌的|🙏
     helpful|乐于助人的|🤝 clever|聪明的|🧠 shy|害羞的|😳
     Monday|星期一|📅 Tuesday|星期二|📅 Wednesday|星期三|📅 Thursday|星期四|📅 Friday|星期五|📅 Saturday|星期六|📅 Sunday|星期日|📅
     sandwich|三明治|🥪 salad|沙拉|🥗 hamburger|汉堡|🍔 icecream|冰淇淋|🍦 tea|茶|🍵 fresh|新鲜的|🥬 healthy|健康的|💪 delicious|美味的|😋 sweet|甜的|🍭
-    sing|唱歌|🎤 dance|跳舞|💃 draw|画画|🎨 swim|游泳|🏊 mountain|山|⛰️ river|河流|🏞️ tree|树|🌳 flower|花|🌸 grass|草|🌿 lake|湖|🏞️ forest|森林|🌲 park|公园|🏞️ village|村庄|🏘️ bridge|桥|🌉 house|房子|🏠`)},
+    sing|唱歌|🎤 dance|跳舞|💃 draw|画画|🎨 swim|游泳|🏊 mountain|山|⛰️ river|河流|🏞️ tree|树|🌳 flower|花|🌸 grass|草|🌿 lake|湖|🏞️ forest|森林|🌲 park|公园|🏞️ village|村庄|🏘️ bridge|桥|🌉 house|房子|🏠
+    friendly|友好的|😊|/ˈfrendli/ quiet|安静的|🤫|/ˈkwaɪət/ active|活跃的|🏃|/ˈæktɪv/ hardworking|勤奋的|📚|/ˈhɑːrdwɜːrkɪŋ/ serious|严肃的|🧐|/ˈsɪriəs/
+    beef|牛肉|🥩|/biːf/ soup|汤|🍲|/suːp/ noodle|面条|🍜|/ˈnuːdl/ vegetable|蔬菜|🥬|/ˈvedʒtəbl/ fruit|水果|🍉|/fruːt/ water|水|💧|/ˈwɔːtər/
+    play|玩|🎮|/pleɪ/ watch|看|📺|/wɑːtʃ/ read|读|📖|/riːd/ cook|烹饪|👨‍🍳|/kʊk/ wash|洗|🧼|/wɑːʃ/ clean|打扫|🧹|/kliːn/
+    hill|小山|⛰️|/hɪl/ sea|大海|🌊|/siː/ sky|天空|🌤️|/skaɪ/ cloud|云|☁️|/klaʊd/ sun|太阳|☀️|/sʌn/ moon|月亮|🌙|/muːn/ star|星星|⭐|/stɑːr/ stone|石头|🪨|/stoʊn/ path|小路|🛤️|/pæθ/ field|田野|🌾|/fiːld/
+    photo|照片|📷|/ˈfoʊtoʊ/ clock|钟|🕰️|/klɑːk/ bike|自行车|🚲|/baɪk/ boat|小船|⛵|/boʊt/ bird|鸟|🐦|/bɜːrd/`)},
 
   pep5b:{grp:'pri', ico:'📙', name:'五年级下册', words:W(`
     spring|春天|🌱 summer|夏天|🌞 autumn|秋天|🍂 winter|冬天|❄️ season|季节|🍃 month|月份|🗓️
     shopping|购物|🛒 walking|散步|🚶 dancing|跳舞|💃 reading|阅读|📖 sleeping|睡觉|😴 climbing|攀爬|🧗 jumping|跳跃|🤸 swimming|游泳|🏊
     exercise|锻炼|🤸 picnic|野餐|🧺 snowman|雪人|⛄
     mine|我的|🙋 yours|你的|👉 hers|她的|👩 theirs|他们的|👨‍👩‍👧 ours|我们的|🤝
-    January|一月|1️⃣ February|二月|2️⃣ March|三月|3️⃣ April|四月|4️⃣ May|五月|5️⃣ June|六月|6️⃣`)},
+    January|一月|1️⃣ February|二月|2️⃣ March|三月|3️⃣ April|四月|4️⃣ May|五月|5️⃣ June|六月|6️⃣
+    July|七月|7️⃣|/dʒuˈlaɪ/ August|八月|8️⃣|/ˈɔːɡəst/ September|九月|9️⃣|/sepˈtembər/ October|十月|🔟|/ɑːkˈtoʊbər/ November|十一月|📅|/noʊˈvembər/ December|十二月|🎄|/dɪˈsembər/
+    warm|温暖的|🌤️|/wɔːrm/ hot|热的|🥵|/hɑːt/ cool|凉爽的|🍃|/kuːl/ cold|冷的|🥶|/koʊld/ sunny|晴朗的|☀️|/ˈsʌni/ rainy|下雨的|🌧️|/ˈreɪni/ windy|有风的|🌬️|/ˈwɪndi/ cloudy|多云的|☁️|/ˈklaʊdi/ snowy|下雪的|❄️|/ˈsnoʊi/
+    eat|吃|🍽️|/iːt/ play|玩|🎮|/pleɪ/ take|拿|🤲|/teɪk/ cook|做饭|👨‍🍳|/kʊk/ make|制作|🛠️|/meɪk/ watch|看|📺|/wɑːtʃ/ have|有|👐|/hæv/ go|去|🚶|/ɡoʊ/ do|做|✅|/duː/
+    holiday|假期|🏖️|/ˈhɑːlɪdeɪ/ birthday|生日|🎂|/ˈbɜːrθdeɪ/ party|派对|🎉|/ˈpɑːrti/ gift|礼物|🎁|/ɡɪft/ card|卡片|🃏|/kɑːrd/ letter|信|✉️|/ˈletər/ email|电子邮件|📧|/ˈiːmeɪl/ phone|电话|📱|/foʊn/ film|电影|🎬|/fɪlm/`)},
 
   pep6a:{grp:'pri', ico:'📕', name:'六年级上册', words:W(`
     science|科学|🔬 museum|博物馆|🏛️ postcard|明信片|📮 bookstore|书店|📚 cinema|电影院|🎬 hospital|医院|🏥 crossing|十字路口|🚸
     left|左边|⬅️ right|右边|➡️ plane|飞机|✈️ subway|地铁|🚇 ship|轮船|🚢 bus|公共汽车|🚌 bike|自行车|🚲 foot|脚|🦶 traffic|交通|🚦
     visit|拜访|👋 film|电影|🎞️ trip|旅行|🧳 supermarket|超市|🛒 evening|晚上|🌆 tomorrow|明天|📆 dictionary|词典|📖
-    hobby|爱好|🎯 singing|唱歌|🎤 story|故事|📖 football|足球|⚽ basketball|篮球|🏀 piano|钢琴|🎹 violin|小提琴|🎻`)},
+    hobby|爱好|🎯 singing|唱歌|🎤 story|故事|📖 football|足球|⚽ basketball|篮球|🏀 piano|钢琴|🎹 violin|小提琴|🎻
+    postoffice|邮局|📮|/ˈpoʊstɔːfɪs/ library|图书馆|📚|/ˈlaɪbreri/ park|公园|🏞️|/pɑːrk/ zoo|动物园|🦁|/zuː/ school|学校|🏫|/skuːl/ home|家|🏠|/hoʊm/ shop|商店|🏪|/ʃɑːp/ restaurant|餐馆|🍽️|/ˈrestərɑːnt/
+    turn|转弯|↩️|/tɜːrn/ straight|直的|⬆️|/streɪt/ north|北|🧭|/nɔːrθ/ south|南|🧭|/saʊθ/ east|东|🧭|/iːst/ west|西|🧭|/west/ next|下一个|➡️|/nekst/ near|附近|📍|/nɪr/
+    taxi|出租车|🚕|/ˈtæksi/ train|火车|🚆|/treɪn/ car|汽车|🚗|/kɑːr/ slow|慢的|🐌|/sloʊ/ fast|快的|⚡|/fæst/ wait|等待|⏳|/weɪt/
+    want|想要|🙋|/wɑːnt/ need|需要|📌|/niːd/ buy|买|🛒|/baɪ/ sell|卖|💰|/sel/ give|给|🎁|/ɡɪv/ take|拿|🤲|/teɪk/ come|来|👋|/kʌm/ go|去|🚶|/ɡoʊ/
+    see|看见|👀|/siː/ look|看|🔍|/lʊk/ help|帮助|🤝|/help/ learn|学习|📖|/lɜːrn/ teach|教|👩‍🏫|/tiːtʃ/`)},
 
   pep6b:{grp:'pri', ico:'📕', name:'六年级下册', words:W(`
     taller|更高的|📏 shorter|更矮的|📏 stronger|更强壮的|💪 older|更年长的|👴 younger|更年轻的|🧒 heavier|更重的|🏋️ thinner|更瘦的|🪶 bigger|更大的|🐘 smaller|更小的|🐭
     dinosaur|恐龙|🦕 hall|大厅|🏛️ metre|米|📏 kilogram|千克|⚖️ size|尺码|👕
     fever|发烧|🤒 throat|喉咙|🗣️ headache|头痛|🤕 toothache|牙痛|🦷 hurt|受伤|🩹 tired|疲倦的|😪
     angry|生气的|😠 happy|开心的|😄 sad|伤心的|😢 worried|担心的|😟 excited|兴奋的|🤩
-    camp|露营|🏕️ gift|礼物|🎁`)},
+    camp|露营|🏕️ gift|礼物|🎁
+    long|长的|📏|/lɔːŋ/ small|小的|🐭|/smɔːl/ old|年老的|👴|/oʊld/ young|年轻的|🧒|/jʌŋ/ tall|高的|🦒|/tɔːl/ short|矮的|🐧|/ʃɔːrt/
+    heavy|重的|🏋️|/ˈhevi/ thin|瘦的|🪶|/θɪn/ big|大的|🐘|/bɪɡ/ strong|强壮的|💪|/strɔːŋ/ funny|滑稽的|🤣|/ˈfʌni/ kind|友善的|💗|/kaɪnd/
+    cold|感冒|🤧|/koʊld/ cough|咳嗽|😷|/kɔːf/ stomachache|胃痛|🤢|/ˈstʌməkeɪk/ doctor|医生|🩺|/ˈdɑːktər/ medicine|药|💊|/ˈmedɪsn/ hospital|医院|🏥|/ˈhɑːspɪtl/ rest|休息|🛌|/rest/ healthy|健康的|💪|/ˈhelθi/
+    fall|摔倒|🤕|/fɔːl/ feel|感觉|😌|/fiːl/ sleep|睡觉|😴|/sliːp/ drink|喝|🥤|/drɪŋk/ eat|吃|🍽️|/iːt/ wash|洗|🧼|/wɑːʃ/ clean|打扫|🧹|/kliːn/ study|学习|📚|/ˈstʌdi/
+    learn|学习|📖|/lɜːrn/ play|玩|🎮|/pleɪ/ visit|拜访|👋|/ˈvɪzɪt/ travel|旅行|🧳|/ˈtrævl/
+    yesterday|昨天|📅|/ˈjestərdeɪ/ today|今天|📆|/təˈdeɪ/ tomorrow|明天|📅|/təˈmɑːroʊ/ weekend|周末|🎉|/ˈwiːkend/ holiday|假日|🏖️|/ˈhɑːlɪdeɪ/ last|上一个|⏪|/læst/ ago|以前|⏳|/əˈɡoʊ/`)},
 
   j7a:{grp:'jhs', ico:'📔', name:'七年级上册', words:W(`
     name|名字|🏷️ friend|朋友|🤝 class|班级|🏫 school|学校|🏫 family|家庭|👨‍👩‍👧 daughter|女儿|👧 son|儿子|👦 photo|照片|📷
@@ -1149,15 +1242,68 @@ const PACKS = {
     baseball|棒球|⚾ soccer|足球|⚽ tennis|网球|🎾 volleyball|排球|🏐 basketball|篮球|🏀
     banana|香蕉|🍌 hamburger|汉堡|🍔 tomato|西红柿|🍅 salad|沙拉|🥗 strawberry|草莓|🍓 pear|梨|🍐 birthday|生日|🎂 breakfast|早餐|🥣
     sock|袜子|🧦 T-shirt|T恤|👕 shorts|短裤|🩳 sweater|毛衣|🧶 trousers|裤子|👖 shoe|鞋|👟 skirt|短裙|👗 dollar|美元|💵 clothes|衣服|👚
-    party|派对|🎉 subject|科目|📚 science|科学|🔬 music|音乐|🎵 math|数学|➗ geography|地理|🌍 history|历史|🏺`)},
+    party|派对|🎉 subject|科目|📚 science|科学|🔬 music|音乐|🎵 math|数学|➗ geography|地理|🌍 history|历史|🏺
+    mother|母亲|👩|/ˈmʌðər/ father|父亲|👨|/ˈfɑːðər/ parent|父母|👫|/ˈperənt/ brother|兄弟|👦|/ˈbrʌðər/ sister|姐妹|👧|/ˈsɪstər/ grandpa|爷爷|👴|/ˈɡrænpɑː/ grandma|奶奶|👵|/ˈɡrænmɑː/ uncle|叔叔|👨|/ˈʌŋkl/ aunt|阿姨|👩|/ænt/ cousin|表亲|🧑|/ˈkʌzn/
+    teacher|老师|👩‍🏫|/ˈtiːtʃər/ student|学生|🧑‍🎓|/ˈstjuːdnt/ classroom|教室|🏫|/ˈklæsruːm/ library|图书馆|📚|/ˈlaɪbreri/ computer|电脑|💻|/kəmˈpjuːtər/ English|英语|🔤|/ˈɪŋɡlɪʃ/ Chinese|语文|🀄|/ˌtʃaɪˈniːz/ art|美术|🎨|/ɑːrt/ pingpong|乒乓球|🏓|/ˈpɪŋpɑːŋ/
+    egg|鸡蛋|🥚|/eɡ/ milk|牛奶|🥛|/mɪlk/ bread|面包|🍞|/bred/ rice|米饭|🍚|/raɪs/ chicken|鸡肉|🍗|/ˈtʃɪkɪn/ fruit|水果|🍉|/fruːt/ vegetable|蔬菜|🥬|/ˈvedʒtəbl/ icecream|冰淇淋|🍦|/ˈaɪskriːm/
+    hat|帽子|🎩|/hæt/ jacket|夹克|🧥|/ˈdʒækɪt/ coat|外套|🧥|/koʊt/ dress|连衣裙|👗|/dres/ pants|裤子|👖|/pænts/`)},
 
   j7b:{grp:'jhs', ico:'📔', name:'七年级下册', words:W(`
     guitar|吉他|🎸 chess|国际象棋|♟️ club|俱乐部|🏅 story|故事|📖 write|写|✍️ talk|交谈|💬 brush|刷子|🪥 teeth|牙齿|🦷 shower|淋浴|🚿 exercise|锻炼|🤸
     half|一半|🕧 quarter|一刻钟|🕒 homework|作业|📝 run|跑步|🏃 clean|打扫|🧹 walk|走路|🚶 train|火车|🚆 bike|自行车|🚲 subway|地铁|🚇 ride|骑行|🚴
     live|居住|🏠 village|村庄|🏘️ river|河流|🏞️ bridge|桥|🌉 boat|小船|⛵ afraid|害怕的|😨 rule|规则|📜 arrive|到达|🛬
     hallway|走廊|🚪 fight|打架|🥊 wear|穿戴|👕 important|重要的|⭐ outside|外面|🌳 practice|练习|🎯 remember|记住|🧠 terrible|糟糕的|😖
-    elephant|大象|🐘 tiger|老虎|🐯 panda|熊猫|🐼 lazy|懒的|😴 smart|聪明的|🧠`)},
+    elephant|大象|🐘 tiger|老虎|🐯 panda|熊猫|🐼 lazy|懒的|😴 smart|聪明的|🧠
+    play|玩|🎮|/pleɪ/ sing|唱歌|🎤|/sɪŋ/ dance|跳舞|💃|/dæns/ draw|画画|🎨|/drɔː/ swim|游泳|🏊|/swɪm/ speak|说|🗣️|/spiːk/ tell|告诉|💬|/tel/ join|加入|➕|/dʒɔɪn/ help|帮助|🤝|/help/ teach|教|👩‍🏫|/tiːtʃ/ learn|学习|📖|/lɜːrn/ need|需要|📌|/niːd/
+    wake|醒来|⏰|/weɪk/ sleep|睡觉|😴|/sliːp/ eat|吃|🍽️|/iːt/ cook|做饭|👨‍🍳|/kʊk/ wash|洗|🧼|/wɑːʃ/ relax|放松|😌|/rɪˈlæks/ enjoy|享受|😊|/ɪnˈdʒɔɪ/ keep|保持|🔒|/kiːp/ follow|遵守|👣|/ˈfɑːloʊ/ must|必须|❗|/mʌst/ can|能够|💪|/kæn/
+    koala|考拉|🐨|/koʊˈɑːlə/ lion|狮子|🦁|/ˈlaɪən/ giraffe|长颈鹿|🦒|/dʒəˈræf/ snake|蛇|🐍|/sneɪk/ wolf|狼|🐺|/wʊlf/ penguin|企鹅|🐧|/ˈpeŋɡwɪn/ dog|狗|🐶|/dɔːɡ/ cat|猫|🐱|/kæt/ fish|鱼|🐟|/fɪʃ/ cow|奶牛|🐮|/kaʊ/`)},
 
+  j8a:{grp:'jhs', ico:'📒', name:'八年级上册', words:W(`
+    vacation|假期|🏖️|/veɪˈkeɪʃn/ anyone|任何人|🙋|/ˈeniwʌn/ anywhere|任何地方|🌍|/ˈeniwer/ wonderful|极好的|🤩|/ˈwʌndərfl/ few|很少的|🤏|/fjuː/ most|大多数|👥|/moʊst/
+    something|某物|🔹|/ˈsʌmθɪŋ/ nothing|没有什么|🚫|/ˈnʌθɪŋ/ everyone|每个人|👨‍👩‍👧‍👦|/ˈevriwʌn/ myself|我自己|🙋|/maɪˈself/ yourself|你自己|👉|/jɔːrˈself/ hardly|几乎不|😐|/ˈhɑːrdli/
+    ever|曾经|🕰️|/ˈevər/ once|一次|1️⃣|/wʌns/ twice|两次|2️⃣|/twaɪs/ internet|互联网|🌐|/ˈɪntərnet/ program|节目|📺|/ˈproʊɡræm/ television|电视|📺|/ˈtelɪvɪʒn/
+    health|健康|💚|/helθ/ magazine|杂志|📰|/ˈmæɡəziːn/ however|然而|🤔|/haʊˈevər/ than|比|⚖️|/ðæn/ both|两者都|👐|/boʊθ/ outgoing|外向的|🗣️|/ˈaʊtɡoʊɪŋ/ better|更好的|👍|/ˈbetər/
+    loudly|大声地|📢|/ˈlaʊdli/ quietly|安静地|🤫|/ˈkwaɪətli/ hardworking|勤奋的|📚|/ˈhɑːrdwɜːrkɪŋ/ competition|比赛|🏆|/ˌkɑːmpəˈtɪʃn/ fantastic|极好的|🌟|/fænˈtæstɪk/ which|哪一个|❓|/wɪtʃ/
+    clearly|清楚地|👀|/ˈklɪrli/ winner|获胜者|🥇|/ˈwɪnər/ everybody|大家|👥|/ˈevribɑːdi/ prize|奖品|🎁|/praɪz/ example|例子|📌|/ɪɡˈzæmpl/ serious|严肃的|🧐|/ˈsɪriəs/
+    comedy|喜剧|😂|/ˈkɑːmədi/ news|新闻|📰|/nuːz/ soap|肥皂剧|🧼|/soʊp/ mind|介意|💭|/maɪnd/ stand|忍受|🧍|/stænd/ happen|发生|⚡|/ˈhæpən/
+    expect|期待|🤞|/ɪkˈspekt/ joke|笑话|😆|/dʒoʊk/ become|变成|🦋|/bɪˈkʌm/ rich|富有的|💰|/rɪtʃ/ successful|成功的|🏅|/səkˈsesfl/ maybe|也许|🤷|/ˈmeɪbi/
+    mean|意思是|💡|/miːn/ discuss|讨论|💬|/dɪˈskʌs/ promise|承诺|🤝|/ˈprɑːmɪs/ improve|改进|📈|/ɪmˈpruːv/ physical|身体的|🏃|/ˈfɪzɪkl/ resolution|决心|📝|/ˌrezəˈluːʃn/
+    team|团队|👥|/tiːm/ foreign|外国的|🌍|/ˈfɔːrən/ able|能够的|💪|/ˈeɪbl/ question|问题|❓|/ˈkwestʃən/ personal|个人的|👤|/ˈpɜːrsənl/ sound|听起来|🔊|/saʊnd/ finally|最后|🏁|/ˈfaɪnəli/
+    milkshake|奶昔|🥤|/ˈmɪlkʃeɪk/ blender|搅拌机|🌀|/ˈblendər/ peel|削皮|🍌|/piːl/ pour|倒|🫗|/pɔːr/ yogurt|酸奶|🥛|/ˈjoʊɡərt/ honey|蜂蜜|🍯|/ˈhʌni/
+    watermelon|西瓜|🍉|/ˈwɔːtərmelən/ spoon|勺子|🥄|/spuːn/ add|添加|➕|/æd/ sugar|糖|🍬|/ˈʃʊɡər/ cheese|奶酪|🧀|/tʃiːz/ popcorn|爆米花|🍿|/ˈpɑːpkɔːrn/
+    corn|玉米|🌽|/kɔːrn/ machine|机器|🤖|/məˈʃiːn/ sandwich|三明治|🥪|/ˈsænwɪtʃ/ butter|黄油|🧈|/ˈbʌtər/ turkey|火鸡|🦃|/ˈtɜːrki/ lettuce|生菜|🥬|/ˈletəs/
+    salt|盐|🧂|/sɔːlt/ pepper|胡椒|🌶️|/ˈpepər/ invite|邀请|💌|/ɪnˈvaɪt/ accept|接受|✅|/əkˈsept/ refuse|拒绝|❌|/rɪˈfjuːz/ preparation|准备|📋|/ˌprepəˈreɪʃn/
+    concert|音乐会|🎻|/ˈkɑːnsərt/ available|有空的|🕐|/əˈveɪləbl/ until|直到|⏰|/ənˈtɪl/ flu|流感|🤒|/fluː/ glad|高兴的|😊|/ɡlæd/ delete|删除|🗑️|/dɪˈliːt/ print|打印|🖨️|/prɪnt/
+    farewell|告别|👋|/ˌferˈwel/ event|活动|🎪|/ɪˈvent/ opening|开幕式|🎊|/ˈoʊpnɪŋ/ reply|回复|↩️|/rɪˈplaɪ/ forward|转发|➡️|/ˈfɔːrwərd/ Halloween|万圣节|🎃|/ˌhæloʊˈiːn/ surprise|惊喜|🎉|/sərˈpraɪz/`)},
+  j8b:{grp:'jhs', ico:'📒', name:'八年级下册', words:W(`
+    matter|问题|❓|/ˈmætər/ fever|发烧|🤒|/ˈfiːvər/ cough|咳嗽|😷|/kɔːf/ stomachache|胃痛|🤢|/ˈstʌməkeɪk/ toothache|牙痛|🦷|/ˈtuːθeɪk/ headache|头痛|🤕|/ˈhedeɪk/
+    sore|疼痛的|😣|/sɔːr/ throat|喉咙|🗣️|/θroʊt/ lie|躺|🛌|/laɪ/ rest|休息|😴|/rest/ break|休息|☕|/breɪk/ hurt|受伤|🩹|/hɜːrt/ hit|击打|👊|/hɪt/
+    passenger|乘客|🚌|/ˈpæsɪndʒər/ trouble|麻烦|😖|/ˈtrʌbl/ situation|情况|📍|/ˌsɪtʃuˈeɪʃn/ agree|同意|👍|/əˈɡriː/ quit|放弃|🏳️|/kwɪt/ clean|打扫|🧹|/kliːn/
+    cheer|欢呼|📣|/tʃɪr/ volunteer|志愿者|🙌|/ˌvɑːlənˈtɪr/ sign|标志|🪧|/saɪn/ notice|通知|📢|/ˈnoʊtɪs/ fix|修理|🔧|/fɪks/ broken|破损的|💔|/ˈbroʊkən/ wheel|轮子|🛞|/wiːl/ repair|修理|🛠️|/rɪˈper/
+    rubbish|垃圾|🗑️|/ˈrʌbɪʃ/ fold|折叠|👕|/foʊld/ sweep|清扫|🧹|/swiːp/ floor|地板|🟫|/flɔːr/ mess|杂乱|🌀|/mes/ throw|扔|🗑️|/θroʊ/ borrow|借|📚|/ˈbɑːroʊ/ lend|借出|🤲|/lend/ hate|讨厌|😖|/heɪt/
+    while|当…时|⏳|/waɪl/ stress|压力|😫|/stres/ provide|提供|🎁|/prəˈvaɪd/ offer|提供|🤝|/ˈɔːfər/ communicate|沟通|💬|/kəˈmjuːnɪkeɪt/ argue|争吵|😠|/ˈɑːrɡjuː/
+    cloud|云|☁️|/klaʊd/ rainstorm|暴风雨|⛈️|/ˈreɪnstɔːrm/ alarm|闹钟|⏰|/əˈlɑːrm/ beat|敲打|🥁|/biːt/ heavily|猛烈地|🌧️|/ˈhevɪli/ suddenly|突然|⚡|/ˈsʌdənli/ wind|风|🌬️|/wɪnd/ area|区域|🗺️|/ˈeriə/
+    flashlight|手电筒|🔦|/ˈflæʃlaɪt/ match|火柴|🔥|/mætʃ/ tower|塔|🗼|/ˈtaʊər/ truth|真相|💡|/truːθ/ realize|意识到|💭|/ˈriːəlaɪz/ remind|提醒|🔔|/rɪˈmaɪnd/ silly|愚蠢的|🤪|/ˈsɪli/
+    stone|石头|🪨|/stoʊn/ weak|虚弱的|🥀|/wiːk/ god|神|✨|/ɡɑːd/ die|死|💀|/daɪ/ marry|结婚|💍|/ˈmæri/ gold|黄金|🏅|/ɡoʊld/ silver|银|🥈|/ˈsɪlvər/ emperor|皇帝|👑|/ˈempərər/ cheat|欺骗|🎭|/tʃiːt/
+    wife|妻子|👰|/waɪf/ husband|丈夫|🤵|/ˈhʌzbənd/ whole|整个的|🌍|/hoʊl/ shine|照耀|✨|/ʃaɪn/ square|广场|🏛️|/skwer/ meter|米|📏|/ˈmiːtər/ deep|深的|🌊|/diːp/ desert|沙漠|🏜️|/ˈdezərt/
+    population|人口|👥|/ˌpɑːpjuˈleɪʃn/ wide|宽的|↔️|/waɪd/ wall|墙|🧱|/wɔːl/ include|包括|📦|/ɪnˈkluːd/ achievement|成就|🏆|/əˈtʃiːvmənt/ ancient|古老的|🏺|/ˈeɪnʃənt/ protect|保护|🛡️|/prəˈtekt/
+    challenge|挑战|⛰️|/ˈtʃælɪndʒ/ treasure|宝藏|💎|/ˈtreʒər/ island|岛屿|🏝️|/ˈaɪlənd/ page|页|📄|/peɪdʒ/ hurry|匆忙|🏃|/ˈhɜːri/ ship|船|🚢|/ʃɪp/ tool|工具|🔧|/tuːl/ shoot|射击|🏹|/ʃuːt/ mark|记号|🔖|/mɑːrk/ sand|沙子|🏖️|/sænd/
+    fiction|小说|📖|/ˈfɪkʃn/ technology|科技|💻|/tekˈnɑːlədʒi/ French|法语|🇫🇷|/frentʃ/ classic|经典|📚|/ˈklæsɪk/`)},
+  j9a:{grp:'jhs', ico:'📓', name:'九年级全一册', words:W(`
+    textbook|课本|📘|/ˈtekstbʊk/ conversation|对话|💬|/ˌkɑːnvərˈseɪʃn/ aloud|大声地|📢|/əˈlaʊd/ pronunciation|发音|🗣️|/prəˌnʌnsiˈeɪʃn/ sentence|句子|📝|/ˈsentəns/ patient|耐心的|🧘|/ˈpeɪʃnt/
+    expression|表达|💭|/ɪkˈspreʃn/ discover|发现|🔍|/dɪˈskʌvər/ secret|秘密|🤫|/ˈsiːkrət/ grammar|语法|📖|/ˈɡræmər/ repeat|重复|🔁|/rɪˈpiːt/ note|笔记|📝|/noʊt/ physics|物理|⚛️|/ˈfɪzɪks/ chemistry|化学|🧪|/ˈkemɪstri/
+    memorize|记忆|🧠|/ˈmeməraɪz/ pattern|模式|🔷|/ˈpætərn/ born|出生|👶|/bɔːrn/ ability|能力|💪|/əˈbɪləti/ create|创造|🎨|/kriˈeɪt/ brain|大脑|🧠|/breɪn/ active|活跃的|🏃|/ˈæktɪv/ connect|连接|🔗|/kəˈnekt/
+    review|复习|📚|/rɪˈvjuː/ knowledge|知识|📚|/ˈnɑːlɪdʒ/ wisely|明智地|🧐|/ˈwaɪzli/ lantern|灯笼|🏮|/ˈlæntərn/ stranger|陌生人|👤|/ˈstreɪndʒər/ relative|亲戚|👨‍👩‍👧|/ˈrelətɪv/
+    pound|英镑|💷|/paʊnd/ dessert|甜点|🍰|/dɪˈzɜːrt/ garden|花园|🌷|/ˈɡɑːrdn/ admire|钦佩|👏|/ədˈmaɪər/ tie|领带|👔|/taɪ/ mooncake|月饼|🥮|/ˈmuːnkeɪk/ folk|民间的|🎶|/foʊk/ goddess|女神|🌙|/ˈɡɑːdes/
+    steal|偷|🕵️|/stiːl/ lay|放置|📥|/leɪ/ spread|传播|📡|/spred/ ghost|鬼|👻|/ɡoʊst/ treat|招待|🍬|/triːt/ Christmas|圣诞节|🎄|/ˈkrɪsməs/ novel|小说|📖|/ˈnɑːvl/ dead|死的|💀|/ded/
+    business|生意|💼|/ˈbɪznəs/ punish|惩罚|⚖️|/ˈpʌnɪʃ/ warn|警告|⚠️|/wɔːrn/ present|礼物|🎁|/ˈpreznt/ warmth|温暖|🔥|/wɔːrmθ/ restroom|洗手间|🚻|/ˈrestruːm/ stamp|邮票|📮|/stæmp/ bookstore|书店|📚|/ˈbʊkstɔːr/
+    beside|在…旁边|📍|/bɪˈsaɪd/ postcard|明信片|📮|/ˈpoʊstkɑːrd/ pardon|原谅|🙏|/ˈpɑːrdn/ normally|通常|➡️|/ˈnɔːrməli/ rush|匆忙|🏃|/rʌʃ/ suggest|建议|💡|/səˈdʒest/ staff|员工|👥|/stæf/ central|中央的|🏙️|/ˈsentrəl/
+    nearby|附近的|📍|/ˌnɪrˈbaɪ/ mail|邮件|📧|/meɪl/ convenient|方便的|👍|/kənˈviːniənt/ corner|拐角|📐|/ˈkɔːrnər/ polite|有礼貌的|🙏|/pəˈlaɪt/ request|请求|🙋|/rɪˈkwest/ correct|正确的|✅|/kəˈrekt/
+    direct|直接的|➡️|/dəˈrekt/ speaker|发言者|🎤|/ˈspiːkər/ impolite|不礼貌的|🙅|/ˌɪmpəˈlaɪt/ address|地址|🏠|/əˈdres/ chopsticks|筷子|🥢|/ˈtʃɑːpstɪks/ coin|硬币|🪙|/kɔɪn/ fork|叉子|🍴|/fɔːrk/
+    blouse|女衬衫|👚|/blaʊz/ silver|银|🥈|/ˈsɪlvər/ glass|玻璃|🥃|/ɡlæs/ cotton|棉花|🪡|/ˈkɑːtn/ steel|钢|🔩|/stiːl/ fair|展览会|🎪|/fer/ environmental|环保的|🌱|/ɪnˌvaɪrənˈmentl/
+    grass|草|🌿|/ɡræs/ leaf|叶子|🍃|/liːf/ produce|生产|🏭|/prəˈduːs/ widely|广泛地|🌐|/ˈwaɪdli/ process|加工|⚙️|/ˈprɑːses/ pack|包装|📦|/pæk/ brand|品牌|🏷️|/brænd/ handbag|手提包|👜|/ˈhændbæɡ/
+    mobile|移动的|📱|/ˈmoʊbl/ camera|相机|📷|/ˈkæmərə/ fridge|冰箱|🧊|/frɪdʒ/ low|低的|⬇️|/loʊ/ translate|翻译|🔤|/trænsˈleɪt/ lock|锁|🔒|/lɑːk/ ring|戒指|💍|/rɪŋ/ earth|地球|🌍|/ɜːrθ/
+    material|材料|🧱|/məˈtɪriəl/ bamboo|竹子|🎋|/ˌbæmˈbuː/ paper|纸|📄|/ˈpeɪpər/ scissors|剪刀|✂️|/ˈsɪzərz/`)},
   animals:{grp:'fun', ico:'🐾', name:'动物', words:W(`
     cat|猫|🐱 dog|狗|🐶 fish|鱼|🐟 bird|鸟|🐦 pig|猪|🐷 duck|鸭子|🦆 bear|熊|🐻 rabbit|兔子|🐰 tiger|老虎|🐯
     frog|青蛙|🐸 bee|蜜蜂|🐝 panda|熊猫|🐼 horse|马|🐴 cow|奶牛|🐮 sheep|绵羊|🐑`)},
@@ -1172,7 +1318,7 @@ const PACKS = {
 };
 const PACK_GROUPS = [
   {id:'pri', title:'珠海小学 · 人教版 PEP'},
-  {id:'jhs', title:'珠海初中 · 人教版（七年级）'},
+  {id:'jhs', title:'珠海初中 · 人教版（七～九年级）'},
   {id:'fun', title:'趣味词包'}
 ];
 
@@ -1234,7 +1380,7 @@ const PHON = {
   'grape':'/ɡreɪp/', 'grass':'/ɡræs/', 'gray':'/ɡreɪ/', 'green':'/ɡriːn/', 'guitar':'/ɡɪˈtɑːr/', 'gym':'/dʒɪm/', 'hair':'/her/', 'half':'/hæf/',
   'hall':'/hɔːl/', 'hallway':'/ˈhɔːlweɪ/', 'hamburger':'/ˈhæmbɜːrɡər/', 'hand':'/hænd/', 'happy':'/ˈhæpi/', 'hat':'/hæt/', 'head':'/hɛd/', 'headache':'/ˈhedeɪk/',
   'healthy':'/ˈhelθi/', 'heavier':'/ˈheviə/', 'helpful':'/ˈhelpf(ə)l/', 'hen':'/hen/', 'hers':'/hɜːrz/', 'history':'/ˈhɪstri/', 'hobby':'/ˈhɑːbi/', 'homework':'/ˈhoʊmwɜːrk/',
-  'horse':'/hɔːrs/', 'hospital':'/ˈhɑːspɪt(ə)l/', 'hot':'/hɑːt/', 'house':'/haʊs/', 'hurt':'/hɜːrt/', 'icecream':'/ˈaɪs kriːm/', 'important':'/ɪmˈpɔːrtnt/', 'jacket':'/ˈdʒækɪt/',
+  'horse':'/hɔːrs/', 'hospital':'/ˈhɑːspɪt(ə)l/', 'hot':'/hɑːt/', 'house':'/haʊs/', 'hurt':'/hɜːrt/', 'icecream':'/ˈaɪskriːm/', 'important':'/ɪmˈpɔːrtnt/', 'jacket':'/ˈdʒækɪt/',
   'January':'/ˈdʒænjueri/', 'juice':'/dʒuːs/', 'jumping':'/ˈdʒʌmpɪŋ/', 'June':'/dʒuːn/', 'key':'/kiː/', 'kilogram':'/ˈkɪləʊɡræm/', 'kind':'/kaɪnd/', 'kitchen':'/ˈkɪtʃɪn/',
   'kite':'/kaɪt/', 'knife':'/naɪf/', 'lake':'/leɪk/', 'lazy':'/ˈleɪzi/', 'left':'/left/', 'library':'/ˈlaɪbreri/', 'light':'/laɪt/', 'live':'/lɪv/',
   'lunch':'/lʌntʃ/', 'March':'/mɑːrtʃ/', 'math':'/mæθ/', 'May':'/meɪ/', 'metre':'/ˈmiːtər/', 'milk':'/mɪlk/', 'mine':'/maɪn/', 'Monday':'/ˈmʌndeɪ/',
@@ -1259,7 +1405,7 @@ const PHON = {
   'watch':'/wɑːtʃ/', 'water':'/ˈwɔːtər/', 'watermelon':'/ˈwɔːtərmelən/', 'wear':'/wer/', 'Wednesday':'/ˈwenzdeɪ/', 'white':'/waɪt/', 'window':'/ˈwɪndoʊ/', 'windy':'/ˈwɪndi/',
   'winter':'/ˈwɪntər/', 'worried':'/ˈwʌɹid/', 'write':'/raɪt/', 'yellow':'/ˈjeloʊ/', 'young':'/jʌŋ/', 'younger':'/ˈjʌŋɡə/', 'yours':'/jɔːrz/'
 };
-Object.keys(PACKS).forEach(k=>PACKS[k].words.forEach(w=>{ w.ipa = PHON[w.en] || ''; }));
+Object.keys(PACKS).forEach(k=>PACKS[k].words.forEach(w=>{ w.ipa = w.ipa || PHON[w.en] || ''; }));
 /* ---------- 单词熟练度：Lv0 未学 → Lv1 认识 → Lv2 掌握 → Lv3 熟练 ---------- */
 const WORD_LV = ['未学','认识','掌握','熟练'];
 function wordLv(en){ return state.words[en] || 0; }
@@ -1512,8 +1658,11 @@ function layoutHome(){
     const el = $(b.id);
     const cx = ox + b.x*scale, cy = oy + b.y*scale;
     const d = b.r*2*scale*0.96;
-    el.style.left = cx+'px'; el.style.top = cy+'px';
+    el.style.left = (cx - d/2)+'px'; el.style.top = (cy - d/2)+'px';   // 左上角定位：缩放只绕中心，任何状态不位移
     el.style.width = d+'px'; el.style.height = d+'px';
+    const hi = el.querySelector('.hi'), hl = el.querySelector('.hl');
+    if(hi) hi.style.fontSize = Math.round(d*0.36)+'px';
+    if(hl) hl.style.fontSize = Math.max(10, Math.round(d*0.23))+'px';
   });
 
   const bar = HOME_META.bar;
@@ -1549,8 +1698,8 @@ function layoutHome(){
     [prev, next].forEach((el, i)=>{
       el.style.width = d+'px'; el.style.height = d+'px';
       el.style.fontSize = Math.round(d*0.62)+'px';
-      el.style.left = (cx + (i ? 1 : -1) * mw*0.66)+'px';
-      el.style.top = ay+'px';
+      el.style.left = (cx + (i ? 1 : -1) * mw*0.66 - d/2)+'px';
+      el.style.top = (ay - d/2)+'px';
     });
   }
   if(nm){
@@ -2556,7 +2705,9 @@ function renderPack(){
   });
   const note = document.createElement('div');
   note.className='packNote';
-  note.textContent = '词库按人教 PEP（小学）/ 人教新目标（初中）各册常见单元主题精选，非教材全部词汇；卡片显示的是 App 实际收录词数（共 383 词条，去重 334 词）。';
+  const totalAll = Object.values(PACKS).reduce((s,p)=>s+p.words.length,0);
+  const uniqAll = new Set(Object.values(PACKS).flatMap(p=>p.words.map(w=>w.en.toLowerCase()))).size;
+  note.textContent = `词库按人教 PEP（小学）/ 人教新目标（初中）各册常见单元主题收录，共 ${Object.keys(PACKS).length} 册、${totalAll} 个词条（去重 ${uniqAll} 词）；卡片显示本册实际收录词数，点卡片可看逐词状态。`;
   box.appendChild(note);
   // v1.1.0 家长辅助：常驻首字母提示（默认关闭）
   const set = document.createElement('div');
