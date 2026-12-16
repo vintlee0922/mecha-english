@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "机甲猎人 · 英语出击",
+  "short_name": "机甲猎人",
+  "description": "7-10 岁孩子的机甲射击英语单词游戏：先做神经搭桥练习，再出击打海怪；答对单词充能复活，可选珠海中小学教材词汇，带音标。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050C16",
+  "theme_color": "#0B1B2E",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
